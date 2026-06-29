@@ -1,0 +1,2132 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beats by Dre – Feel The Music</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="beats.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <img src="beats-logo.png" alt="Beats Logo" style="width:90px;height:90px;object-fit:contain;">
+  </div>
+  <span class="sidebar-text">Feel the Music, Not the Headphones.</span>
+  <div class="sidebar-line"></div>
+</aside>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <button class="nav-hamburger" id="navHamburger" onclick="toggleMobileNav()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#hero" onclick="navTo('hero');closeMobileNav()">Discover</a></li>
+      <li><a href="#productsSection" onclick="navTo('productsSection');closeMobileNav()">Shop</a></li>
+      <li><a href="#services" onclick="navTo('services');closeMobileNav()">Services</a></li>
+      <li><a href="#support" onclick="navTo('support');closeMobileNav()">Support</a></li>
+      <li><a href="#" onclick="openContact();closeMobileNav();return false;">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <!-- Search -->
+      <button class="nav-icon-btn" id="searchBtn" onclick="openSearch()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+      <!-- Wishlist -->
+      <button class="nav-icon-btn" onclick="openWish()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <span class="nav-badge" id="wishBadge">0</span>
+      </button>
+      <!-- User Account -->
+      <button class="nav-icon-btn" id="userNavBtn" onclick="openUserPanel()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </button>
+      <!-- Cart -->
+      <button class="nav-icon-btn" onclick="openCart()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <span class="nav-badge" id="cartBadge">0</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- PANEL BACKDROP -->
+<div class="panel-backdrop" id="panelBackdrop" onclick="closePanels()"></div>
+
+<!-- CART PANEL -->
+<div class="slide-panel" id="cartPanel">
+  <div class="panel-header">
+    <div class="panel-title">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      Giỏ Hàng
+      <span class="panel-count" id="cartCount">0</span>
+    </div>
+    <button class="panel-close-btn" onclick="closePanels()">&#x2715;</button>
+  </div>
+  <div class="panel-body" id="cartBody"></div>
+  <div class="panel-footer" id="cartFooter" style="display:none">
+    <div class="cart-total-row">
+      <span class="cart-total-lbl">Tổng cộng</span>
+      <span class="cart-total-val" id="cartTotal">$0</span>
+    </div>
+    <button class="btn-checkout" onclick="checkout()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+      Thanh Toán
+    </button>
+  </div>
+</div>
+
+<!-- WISHLIST PANEL -->
+<div class="slide-panel" id="wishPanel">
+  <div class="panel-header">
+    <div class="panel-title">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      Yêu Thích
+      <span class="panel-count" id="wishCount">0</span>
+    </div>
+    <button class="panel-close-btn" onclick="closePanels()">&#x2715;</button>
+  </div>
+  <div class="panel-body" id="wishBody"></div>
+  <div class="panel-footer" id="wishFooter" style="display:none">
+    <button class="btn-wish-to-cart" onclick="addAllWishToCart()">Thêm Tất Cả Vào Giỏ Hàng</button>
+  </div>
+</div>
+
+<!-- SEARCH OVERLAY -->
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-backdrop" onclick="closeSearch()"></div>
+  <div class="search-panel">
+    <div class="search-header">
+      <div class="search-input-wrap">
+        <svg class="s-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="searchInput" class="search-input-field" type="text" placeholder="Tìm kiếm headphones, earbuds, sport…" oninput="handleSearch(this.value)" autocomplete="off" spellcheck="false">
+        <button class="s-clear" id="searchClear" onclick="clearSearch()" style="opacity:0">&#x2715;</button>
+      </div>
+      <button class="s-cancel" onclick="closeSearch()">Đóng</button>
+    </div>
+    <div class="search-tags" id="searchTags">
+      <span class="s-tag-lbl">Phổ biến:</span>
+      <button class="s-chip" onclick="chipSearch('Studio Pro')">Studio Pro</button>
+      <button class="s-chip" onclick="chipSearch('Wireless')">Wireless</button>
+      <button class="s-chip" onclick="chipSearch('Sport')">Sport</button>
+      <button class="s-chip" onclick="chipSearch('Noise')">Noise Cancelling</button>
+      <button class="s-chip" onclick="chipSearch('Earbuds')">Earbuds</button>
+    </div>
+    <div id="searchResults" class="search-results"></div>
+    <div id="searchEmpty" class="search-empty" style="display:none">
+      <div class="se-icon">&#128269;</div>
+      <p class="se-title">Không tìm thấy kết quả</p>
+      <p class="se-sub">Thử "Studio", "Wireless" hoặc "Sport"</p>
+    </div>
+  </div>
+</div>
+
+<!--  PRODUCT -->
+
+<!-- Beats Studio Pro -->
+<div class="product-modal" id="modal-p1">
+  <button class="pm-close" onclick="closeModal()">&#x2715;</button>
+  <div class="pm-inner">
+    <div class="pm-left">
+      <div class="pm-img-wrap"><img src="Beats-Studio-Pro.png" alt="Beats Studio Pro"></div>
+    </div>
+    <div class="pm-right">
+      <p class="pm-eyebrow">Over-Ear Headphones</p>
+      <h2 class="pm-name">Beats Studio Pro</h2>
+      <p class="pm-tagline">Âm thanh đỉnh cao với chống ồn chủ động thuần túy — dành cho những ai không chịu thỏa hiệp về chất lượng.</p>
+      <p class="pm-price"><span>Từ</span>$349</p>
+      <div class="pm-features">
+        <div class="pm-feature">Pure Adaptive Noise Cancelling (ANC)</div>
+        <div class="pm-feature">Transparency Mode — nghe âm thanh xung quanh</div>
+        <div class="pm-feature">Pin 40 giờ, sạc nhanh Fast Fuel (10 phút = 4 giờ)</div>
+        <div class="pm-feature">USB-C Audio, tương thích Apple &amp; Android</div>
+        <div class="pm-feature">Spatial Audio với head tracking</div>
+      </div>
+      <div class="pm-colors">
+        <p class="pm-colors-lbl">Màu sắc</p>
+        <div class="pm-color-opts">
+          <div class="pm-color-dot active" style="background:#1a1a1a" title="Black"></div>
+          <div class="pm-color-dot" style="background:#d4d4d4" title="Silver"></div>
+          <div class="pm-color-dot" style="background:#8B4513" title="Sandstone"></div>
+          <div class="pm-color-dot" style="background:#2F4F4F" title="Deep Green"></div>
+        </div>
+      </div>
+      <div class="pm-qty-row">
+        <span class="pm-qty-lbl">Số lượng</span>
+        <div class="pm-qty-ctrl">
+          <button class="pm-qty-btn" onclick="changeModalQty(-1,'modal-p1')">−</button>
+          <div class="pm-qty-val" id="qty-modal-p1">1</div>
+          <button class="pm-qty-btn" onclick="changeModalQty(1,'modal-p1')">+</button>
+        </div>
+      </div>
+      <div class="pm-actions">
+        <button class="btn-pm-cart" onclick="addFromModal('modal-p1','Beats Studio Pro','Over-Ear','Beats-Studio-Pro.png',349)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/></svg>
+          Thêm Vào Giỏ Hàng
+        </button>
+        <button class="btn-pm-wish" id="wish-modal-p1" onclick="toggleWishFromModal('modal-p1','Beats Studio Pro','Over-Ear','Beats-Studio-Pro.png',349)">
+          &#9825; Thêm Vào Yêu Thích
+        </button>
+      </div>
+      <div class="pm-specs">
+        <p class="pm-specs-title">Thông số kỹ thuật</p>
+        <div class="pm-spec-row"><span class="pm-spec-key">Kết nối</span><span class="pm-spec-val">Bluetooth 5.3</span></div>
+        <div class="pm-spec-row"><span class="pm-spec-key">Pin</span><span class="pm-spec-val">40 giờ</span></div>
+        <div class="pm-spec-row"><span class="pm-spec-key">Driver</span><span class="pm-spec-val">40mm Custom</span></div>
+        <div class="pm-spec-row"><span class="pm-spec-key">Trọng lượng</span><span class="pm-spec-val">260g</span></div>
+        <div class="pm-spec-row"><span class="pm-spec-key">Chip</span><span class="pm-spec-val">Apple H1</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Beats Solo³ Wireless -->
+<div class="product-modal" id="modal-p2">
+  <button class="pm-close" onclick="closeModal()">&#x2715;</button>
+  <div class="pm-inner">
+    <div class="pm-left">
+      <div class="pm-img-wrap"><img src="Beats_Solo³_Wireless.png" alt="Beats Solo³ Wireless"></div>
+    </div>
+    <div class="pm-right">
+      <p class="pm-eyebrow">On-Ear Headphones</p>
+      <h2 class="pm-name">Beats Solo³ Wireless</h2>
+      <p class="pm-tagline">Kiểu dáng biểu tượng. Pin 40 giờ. Kết nối không dây tức thì với chip Apple W1.</p>
+      <p class="pm-price"><span>Từ</span>$199</p>
+      <div class="pm-features">
+        <div class="pm-feature">Pin 40 giờ — cả ngày cả đêm</div>
+        <div class="pm-feature">Apple W1 Chip — kết nối Bluetooth mượt mà</div>
+        <div class="pm-feature">Fast Fuel: 5 phút sạc = 3 giờ nghe</div>
+        <div class="pm-feature">On-ear cushion êm ái, điều chỉnh được</div>
+        <div class="pm-feature">Tương thích iPhone, iPad, Mac, Android</div>
+      </div>
+      <div class="pm-colors">
+        <p class="pm-colors-lbl">Màu sắc</p>
+        <div class="pm-color-opts">
+          <div class="pm-color-dot active" style="background:#1a1a1a" title="Black"></div>
+          <div class="pm-color-dot" style="background:#e8192c" title="Red"></div>
+          <div class="pm-color-dot" style="background:#ffffff;border:1px solid #ddd" title="White"></div>
+          <div class="pm-color-dot" style="background:#4169E1" title="Blue"></div>
+        </div>
+      </div>
+      <div class="pm-qty-row">
+        <span class="pm-qty-lbl">Số lượng</span>
+        <div class="pm-qty-ctrl">
+          <button class="pm-qty-btn" onclick="changeModalQty(-1,'modal-p2')">−</button>
+          <div class="pm-qty-val" id="qty-modal-p2">1</div>
+          <button class="pm-qty-btn" onclick="changeModalQty(1,'modal-p2')">+</button>
+        </div>
+      </div>
+      <div class="pm-actions">
+        <button class="btn-pm-cart" onclick="addFromModal('modal-p2','Beats Solo³ Wireless','On-Ear','Beats_Solo³_Wireless.png',199)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/></svg>
+          Thêm Vào Giỏ Hàng
+        </button>
+        <button class="btn-pm-wish" id="wish-modal-p2" onclick="toggleWishFromModal('modal-p2','Beats Solo³ Wireless','On-Ear','Beats_Solo³_Wireless.png',199)">
+          &#9825; Thêm Vào Yêu Thích
+        </button>
+      </div>
+      <div class="pm-specs">
+        <p class="pm-specs-title">Thông số kỹ thuật</p>
+        <div class="pm-spec-row"><span class="pm-spec-key">Kết nối</span><span class="pm-spec-val">Bluetooth 4.2 + W1</span></div>
+        <div class="pm-spec-row"><span class="pm-spec-key">Pin</span><span class="pm-spec-val">40 giờ</span></div>
+        <div class="pm-spec-row"><span class="pm-spec-key">Driver</span><span class="pm-spec-val">40mm</span></div>
+        <div class="pm-spec-row"><span class="pm-spec-key">Trọng lượng</span><span class="pm-spec-val">215g</span></div>
+        <div class="pm-spec-row"><span class="pm-spec-key">Kiểu đeo</span><span class="pm-spec-val">On-Ear</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Beats Studio Buds+ -->
+<div class="product-modal" id="modal-p3">
+  <button class="pm-close" onclick="closeModal()">&#x2715;</button>
+  <div class="pm-inner">
+    <div class="pm-left">
+      <div class="pm-img-wrap"><img src="Beats_Studio_Buds_.png" alt="Beats Studio Buds+"></div>
+    </div>
+    <div class="pm-right">
+      <p class="pm-eyebrow">True Wireless Earbuds</p>
+      <h2 class="pm-name">Beats Studio Buds+</h2>
+      <p class="pm-tagline">ANC mạnh mẽ hơn 1.6 lần. Micro trong suốt. Thiết kế không dây hoàn toàn nhỏ gọn.</p>
+      <p class="pm-price"><span>Từ</span>$169</p>
+      <div class="pm-features">
+        <div class="pm-feature">ANC mạnh hơn 1.6x so với thế hệ trước</div>
+        <div class="pm-feature">Transparency Mode tự nhiên như không đeo tai nghe</div>
+        <div class="pm-feature">Tổng pin 36 giờ (9h + 27h từ hộp sạc)</div>
+        <div class="pm-feature">IPX4 kháng nước và mồ hôi</div>
+        <div class="pm-feature">Tương thích đầy đủ Apple &amp; Android</div>
+      </div>
+      <div class="pm-colors">
+        <p class="pm-colors-lbl">Màu sắc</p>
+        <div class="pm-color-opts">
+          <div class="pm-color-dot active" style="background:#0a0a0a" title="Black"></div>
+          <div class="pm-color-dot" style="background:#f5f5f5;border:1px solid #ddd" title="White"></div>
+          <div class="pm-color-dot" style="background:#c8a96e" title="Gold"></div>
+        </div>
+      </div>
+      <div class="pm-qty-row">
+        <span class="pm-qty-lbl">Số lượng</span>
+        <div class="pm-qty-ctrl">
+          <button class="pm-qty-btn" onclick="changeModalQty(-1,'modal-p3')">−</button>
+          <div class="pm-qty-val" id="qty-modal-p3">1</div>
+          <button class="pm-qty-btn" onclick="changeModalQty(1,'modal-p3')">+</button>
+        </div>
+      </div>
+      <div class="pm-actions">
+        <button class="btn-pm-cart" onclick="addFromModal('modal-p3','Beats Studio Buds+','True Wireless','Beats_Studio_Buds_.png',169)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/></svg>
+          Thêm Vào Giỏ Hàng
+        </button>
+        <button class="btn-pm-wish" id="wish-modal-p3" onclick="toggleWishFromModal('modal-p3','Beats Studio Buds+','True Wireless','Beats_Studio_Buds_.png',169)">
+          &#9825; Thêm Vào Yêu Thích
+        </button>
+      </div>
+      <div class="pm-specs">
+        <p class="pm-specs-title">Thông số kỹ thuật</p>
+        <div class="pm-spec-row"><span class="pm-spec-key">Kết nối</span><span class="pm-spec-val">Bluetooth 5.3</span></div>
+        <div class="pm-spec-row"><span class="pm-spec-key">Pin earbuds</span><span class="pm-spec-val">9 giờ</span></div>
+        <div class="pm-spec-row"><span class="pm-spec-key">Tổng pin</span><span class="pm-spec-val">36 giờ</span></div>
+        <div class="pm-spec-row"><span class="pm-spec-key">Kháng nước</span><span class="pm-spec-val">IPX4</span></div>
+        <div class="pm-spec-row"><span class="pm-spec-key">Sạc</span><span class="pm-spec-val">USB-C</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--  Powerbeats Pro -->
+<div class="product-modal" id="modal-p4">
+  <button class="pm-close" onclick="closeModal()">&#x2715;</button>
+  <div class="pm-inner">
+    <div class="pm-left">
+      <div class="pm-img-wrap"><img src="Powerbeats_Pro.png" alt="Powerbeats Pro"></div>
+    </div>
+    <div class="pm-right">
+      <p class="pm-eyebrow">Sport Earphones</p>
+      <h2 class="pm-name">Powerbeats Pro</h2>
+      <p class="pm-tagline">Móc tai bám chắc. Pin 9 giờ. Kháng mồ hôi IPX4. Người bạn đồng hành không thể thiếu trong mọi buổi tập.</p>
+      <p class="pm-price"><span>Từ</span>$249</p>
+      <div class="pm-features">
+        <div class="pm-feature">Móc tai adjustable — không rơi dù chạy 10km</div>
+        <div class="pm-feature">Pin 9 giờ + 24 giờ từ hộp sạc</div>
+        <div class="pm-feature">IPX4 kháng mồ hôi và nước</div>
+        <div class="pm-feature">Apple H1 Chip — Hands-Free "Hey Siri"</div>
+        <div class="pm-feature">Kiểm soát bài hát và cuộc gọi ngay trên tai nghe</div>
+      </div>
+      <div class="pm-colors">
+        <p class="pm-colors-lbl">Màu sắc</p>
+        <div class="pm-color-opts">
+          <div class="pm-color-dot active" style="background:#1a1a1a" title="Black"></div>
+          <div class="pm-color-dot" style="background:#f5f5f5;border:1px solid #ddd" title="White"></div>
+          <div class="pm-color-dot" style="background:#006400" title="Spring Yellow"></div>
+        </div>
+      </div>
+      <div class="pm-qty-row">
+        <span class="pm-qty-lbl">Số lượng</span>
+        <div class="pm-qty-ctrl">
+          <button class="pm-qty-btn" onclick="changeModalQty(-1,'modal-p4')">−</button>
+          <div class="pm-qty-val" id="qty-modal-p4">1</div>
+          <button class="pm-qty-btn" onclick="changeModalQty(1,'modal-p4')">+</button>
+        </div>
+      </div>
+      <div class="pm-actions">
+        <button class="btn-pm-cart" onclick="addFromModal('modal-p4','Powerbeats Pro','Sport','Powerbeats_Pro.png',249)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/></svg>
+          Thêm Vào Giỏ Hàng
+        </button>
+        <button class="btn-pm-wish" id="wish-modal-p4" onclick="toggleWishFromModal('modal-p4','Powerbeats Pro','Sport','Powerbeats_Pro.png',249)">
+          &#9825; Thêm Vào Yêu Thích
+        </button>
+      </div>
+      <div class="pm-specs">
+        <p class="pm-specs-title">Thông số kỹ thuật</p>
+        <div class="pm-spec-row"><span class="pm-spec-key">Kết nối</span><span class="pm-spec-val">Bluetooth 5.0 + H1</span></div>
+        <div class="pm-spec-row"><span class="pm-spec-key">Pin</span><span class="pm-spec-val">9h + 24h (hộp)</span></div>
+        <div class="pm-spec-row"><span class="pm-spec-key">Kháng nước</span><span class="pm-spec-val">IPX4</span></div>
+        <div class="pm-spec-row"><span class="pm-spec-key">Kiểu đeo</span><span class="pm-spec-val">Móc tai</span></div>
+        <div class="pm-spec-row"><span class="pm-spec-key">Chip</span><span class="pm-spec-val">Apple H1</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Beats Fit Pro -->
+<div class="product-modal" id="modal-p5">
+  <button class="pm-close" onclick="closeModal()">&#x2715;</button>
+  <div class="pm-inner">
+    <div class="pm-left">
+      <div class="pm-img-wrap"><img src="Beats_Fit_Pro.png" alt="Beats Fit Pro"></div>
+    </div>
+    <div class="pm-right">
+      <p class="pm-eyebrow">True Wireless Earbuds</p>
+      <h2 class="pm-name">Beats Fit Pro</h2>
+      <p class="pm-tagline">Wingtip linh hoạt. ANC. Spatial Audio. Dành cho người yêu thể thao và âm nhạc.</p>
+      <p class="pm-price"><span>Từ</span>$199</p>
+      <div class="pm-features">
+        <div class="pm-feature">Flexible wingtip bám chặt mọi hoạt động</div>
+        <div class="pm-feature">ANC + Transparency Mode + Adaptive EQ</div>
+        <div class="pm-feature">Spatial Audio với head tracking (iPhone)</div>
+        <div class="pm-feature">IPX4 kháng mồ hôi và nước</div>
+        <div class="pm-feature">Pin 27 giờ tổng (6h + 21h từ hộp)</div>
+      </div>
+      <div class="pm-colors">
+        <p class="pm-colors-lbl">Màu sắc</p>
+        <div class="pm-color-opts">
+          <div class="pm-color-dot active" style="background:#1a1a1a" title="Black"></div>
+          <div class="pm-color-dot" style="background:#e8192c" title="Beats Red"></div>
+          <div class="pm-color-dot" style="background:#f5f5f5;border:1px solid #ddd" title="White"></div>
+          <div class="pm-color-dot" style="background:#6B4FA0" title="Sage Gray"></div>
+        </div>
+      </div>
+      <div class="pm-qty-row">
+        <span class="pm-qty-lbl">Số lượng</span>
+        <div class="pm-qty-ctrl">
+          <button class="pm-qty-btn" onclick="changeModalQty(-1,'modal-p5')">−</button>
+          <div class="pm-qty-val" id="qty-modal-p5">1</div>
+          <button class="pm-qty-btn" onclick="changeModalQty(1,'modal-p5')">+</button>
+        </div>
+      </div>
+      <div class="pm-actions">
+        <button class="btn-pm-cart" onclick="addFromModal('modal-p5','Beats Fit Pro','True Wireless','Beats_Fit_Pro.png',199)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/></svg>
+          Thêm Vào Giỏ Hàng
+        </button>
+        <button class="btn-pm-wish" id="wish-modal-p5" onclick="toggleWishFromModal('modal-p5','Beats Fit Pro','True Wireless','Beats_Fit_Pro.png',199)">
+          &#9825; Thêm Vào Yêu Thích
+        </button>
+      </div>
+      <div class="pm-specs">
+        <p class="pm-specs-title">Thông số kỹ thuật</p>
+        <div class="pm-spec-row"><span class="pm-spec-key">Kết nối</span><span class="pm-spec-val">Bluetooth 5.0 + H1</span></div>
+        <div class="pm-spec-row"><span class="pm-spec-key">Pin</span><span class="pm-spec-val">6h + 21h (hộp)</span></div>
+        <div class="pm-spec-row"><span class="pm-spec-key">Kháng nước</span><span class="pm-spec-val">IPX4</span></div>
+        <div class="pm-spec-row"><span class="pm-spec-key">ANC</span><span class="pm-spec-val">Có</span></div>
+        <div class="pm-spec-row"><span class="pm-spec-key">Chip</span><span class="pm-spec-val">Apple H1</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="product-modal" id="modal-p6">
+  <button class="pm-close" onclick="closeModal()">&#x2715;</button>
+  <div class="pm-inner">
+    <div class="pm-left">
+      <div class="pm-img-wrap"><img src="Beats_Flex.png" alt="Beats Flex"></div>
+    </div>
+    <div class="pm-right">
+      <p class="pm-eyebrow">In-Ear Wireless</p>
+      <h2 class="pm-name">Beats Flex</h2>
+      <p class="pm-tagline">Âm thanh Beats chất lượng với giá cả phải chăng. Linh hoạt. Nhẹ nhàng. Tự động tắt khi không đeo.</p>
+      <p class="pm-price"><span>Từ</span>$49</p>
+      <div class="pm-features">
+        <div class="pm-feature">Pin 12 giờ — dùng cả ngày không lo hết pin</div>
+        <div class="pm-feature">Sạc USB-C nhanh chóng tiện lợi</div>
+        <div class="pm-feature">Tự động phát/dừng nhạc khi tháo tai nghe</div>
+        <div class="pm-feature">Nam châm kết nối 2 bên — đeo vào cổ khi không dùng</div>
+        <div class="pm-feature">Tương thích Bluetooth đa nền tảng</div>
+      </div>
+      <div class="pm-colors">
+        <p class="pm-colors-lbl">Màu sắc</p>
+        <div class="pm-color-opts">
+          <div class="pm-color-dot active" style="background:#1a1a1a" title="Black"></div>
+          <div class="pm-color-dot" style="background:#e8e8e8;border:1px solid #ddd" title="Smoke Gray"></div>
+          <div class="pm-color-dot" style="background:#FFD700" title="Yuzu Yellow"></div>
+        </div>
+      </div>
+      <div class="pm-qty-row">
+        <span class="pm-qty-lbl">Số lượng</span>
+        <div class="pm-qty-ctrl">
+          <button class="pm-qty-btn" onclick="changeModalQty(-1,'modal-p6')">−</button>
+          <div class="pm-qty-val" id="qty-modal-p6">1</div>
+          <button class="pm-qty-btn" onclick="changeModalQty(1,'modal-p6')">+</button>
+        </div>
+      </div>
+      <div class="pm-actions">
+        <button class="btn-pm-cart" onclick="addFromModal('modal-p6','Beats Flex','In-Ear','Beats_Flex.png',49)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/></svg>
+          Thêm Vào Giỏ Hàng
+        </button>
+        <button class="btn-pm-wish" id="wish-modal-p6" onclick="toggleWishFromModal('modal-p6','Beats Flex','In-Ear','Beats_Flex.png',49)">
+          &#9825; Thêm Vào Yêu Thích
+        </button>
+      </div>
+      <div class="pm-specs">
+        <p class="pm-specs-title">Thông số kỹ thuật</p>
+        <div class="pm-spec-row"><span class="pm-spec-key">Kết nối</span><span class="pm-spec-val">Bluetooth 5.0</span></div>
+        <div class="pm-spec-row"><span class="pm-spec-key">Pin</span><span class="pm-spec-val">12 giờ</span></div>
+        <div class="pm-spec-row"><span class="pm-spec-key">Sạc</span><span class="pm-spec-val">USB-C</span></div>
+        <div class="pm-spec-row"><span class="pm-spec-key">Kiểu dây</span><span class="pm-spec-val">Necklace wireless</span></div>
+        <div class="pm-spec-row"><span class="pm-spec-key">Auto pause</span><span class="pm-spec-val">Có</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LOGIN MODAL  -->
+<div class="auth-overlay" id="authOverlay">
+  <div class="auth-backdrop" onclick="closeAuth()"></div>
+  <div class="auth-modal">
+    <button class="auth-close" onclick="closeAuth()">&#x2715;</button>
+    <div class="auth-logo"><img src="beats-logo.png" alt="Beats" style="width:44px;height:44px;object-fit:contain;filter:invert(1)"></div>
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">Đăng Nhập</button>
+      <button class="auth-tab" id="tab-register" onclick="switchAuthTab('register')">Đăng Ký</button>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <div class="auth-form" id="form-login">
+      <div class="auth-field">
+        <label class="auth-label">Email</label>
+        <input class="auth-input" type="email" id="loginEmail" placeholder="your@email.com" autocomplete="email">
+      </div>
+      <div class="auth-field">
+        <label class="auth-label">Mật khẩu</label>
+        <input class="auth-input" type="password" id="loginPassword" placeholder="••••••••" autocomplete="current-password">
+        <button class="auth-forgot" onclick="showToast('Link đặt lại mật khẩu đã được gửi!','Kiểm tra email của bạn')">Quên mật khẩu?</button>
+      </div>
+      <button class="auth-submit" onclick="doLogin()">Đăng Nhập</button>
+      <div class="auth-divider"><span>hoặc tiếp tục với</span></div>
+      <div class="auth-socials">
+        <button class="auth-social-btn" onclick="doSocialLogin('Apple')"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg> Apple</button>
+        <button class="auth-social-btn" onclick="doSocialLogin('Google')"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg> Google</button>
+      </div>
+    </div>
+
+    <!-- REGISTER FORM -->
+    <div class="auth-form" id="form-register" style="display:none">
+      <div class="auth-field-row">
+        <div class="auth-field">
+          <label class="auth-label">Họ</label>
+          <input class="auth-input" type="text" id="regLastName" placeholder="Nguyễn">
+        </div>
+        <div class="auth-field">
+          <label class="auth-label">Tên</label>
+          <input class="auth-input" type="text" id="regFirstName" placeholder="Văn An">
+        </div>
+      </div>
+      <div class="auth-field">
+        <label class="auth-label">Email</label>
+        <input class="auth-input" type="email" id="regEmail" placeholder="your@email.com">
+      </div>
+      <div class="auth-field">
+        <label class="auth-label">Mật khẩu</label>
+        <input class="auth-input" type="password" id="regPassword" placeholder="Tối thiểu 8 ký tự">
+      </div>
+      <div class="auth-field">
+        <label class="auth-label">Số điện thoại</label>
+        <input class="auth-input" type="tel" id="regPhone" placeholder="+84 __ ___ ____">
+      </div>
+      <button class="auth-submit" onclick="doRegister()">Tạo Tài Khoản</button>
+      <p class="auth-terms">Bằng cách đăng ký, bạn đồng ý với <a href="#">Điều khoản</a> và <a href="#">Chính sách bảo mật</a> của Beats.</p>
+    </div>
+  </div>
+</div>
+
+
+<div class="checkout-overlay" id="checkoutOverlay">
+  <div class="checkout-inner">
+    <div class="checkout-header">
+      <div class="checkout-logo"><img src="beats-logo.png" alt="Beats" style="width:36px;height:36px;object-fit:contain;filter:invert(1)"></div>
+      <div class="checkout-steps" id="checkoutSteps">
+        <div class="co-step active" data-step="1"><span class="co-num">1</span><span class="co-lbl">Giỏ Hàng</span></div>
+        <div class="co-line"></div>
+        <div class="co-step" data-step="2"><span class="co-num">2</span><span class="co-lbl">Giao Hàng</span></div>
+        <div class="co-line"></div>
+        <div class="co-step" data-step="3"><span class="co-num">3</span><span class="co-lbl">Thanh Toán</span></div>
+        <div class="co-line"></div>
+        <div class="co-step" data-step="4"><span class="co-num">4</span><span class="co-lbl">Xác Nhận</span></div>
+      </div>
+      <button class="checkout-close-btn" onclick="closeCheckout()">&#x2715;</button>
+    </div>
+    <div class="checkout-body">
+      <!-- Order Review -->
+      <div class="co-page" id="co-page-1">
+        <h2 class="co-title">Xem Lại Đơn Hàng</h2>
+        <div class="co-cart-list" id="coCartList"></div>
+        <div class="co-summary-box">
+          <div class="co-sum-row"><span>Tạm tính</span><span id="coSubtotal">$0</span></div>
+          <div class="co-sum-row"><span>Phí vận chuyển</span><span class="co-free">Miễn phí</span></div>
+          <div class="co-sum-row co-sum-total"><span>Tổng cộng</span><span id="coTotal">$0</span></div>
+        </div>
+        <button class="co-btn-next" onclick="goCheckoutStep(2)">Tiếp Tục → Giao Hàng</button>
+      </div>
+
+      <!--Shipping -->
+      <div class="co-page" id="co-page-2" style="display:none">
+        <h2 class="co-title">Thông Tin Giao Hàng</h2>
+        <div class="co-form-grid">
+          <div class="co-field co-half">
+            <label class="co-label">Họ và tên</label>
+            <input class="co-input" type="text" id="shipName" placeholder="Nguyễn Văn An">
+          </div>
+          <div class="co-field co-half">
+            <label class="co-label">Số điện thoại</label>
+            <input class="co-input" type="tel" id="shipPhone" placeholder="+84 __ ___ ____">
+          </div>
+          <div class="co-field co-full">
+            <label class="co-label">Email</label>
+            <input class="co-input" type="email" id="shipEmail" placeholder="your@email.com">
+          </div>
+          <div class="co-field co-full">
+            <label class="co-label">Địa chỉ</label>
+            <input class="co-input" type="text" id="shipAddr" placeholder="Số nhà, tên đường">
+          </div>
+          <div class="co-field co-half">
+            <label class="co-label">Thành phố</label>
+            <input class="co-input" type="text" id="shipCity" placeholder="Hà Nội">
+          </div>
+          <div class="co-field co-half">
+            <label class="co-label">Tỉnh / Thành phố</label>
+            <select class="co-input" id="shipProvince">
+              <option value="">Chọn tỉnh thành</option>
+              <option>Hà Nội</option><option>TP. Hồ Chí Minh</option><option>Đà Nẵng</option>
+              <option>Hải Phòng</option><option>Cần Thơ</option><option>Bình Dương</option>
+              <option>Đồng Nai</option><option>Khánh Hòa</option>
+            </select>
+          </div>
+          <div class="co-field co-full">
+            <label class="co-label">Ghi chú giao hàng (tuỳ chọn)</label>
+            <textarea class="co-input" id="shipNote" rows="2" placeholder="Hướng dẫn giao hàng đặc biệt…" style="resize:vertical;"></textarea>
+          </div>
+        </div>
+        <div class="co-ship-opts">
+          <p class="co-label" style="margin-bottom:10px">Phương thức vận chuyển</p>
+          <label class="co-ship-opt selected" id="ship-standard">
+            <input type="radio" name="shipping" value="standard" checked onchange="selectShipping(this)">
+            <div class="co-ship-info"><span class="co-ship-name">Giao hàng tiêu chuẩn</span><span class="co-ship-time">3–5 ngày làm việc</span></div>
+            <span class="co-ship-price">Miễn phí</span>
+          </label>
+          <label class="co-ship-opt" id="ship-express">
+            <input type="radio" name="shipping" value="express" onchange="selectShipping(this)">
+            <div class="co-ship-info"><span class="co-ship-name">Giao hàng nhanh</span><span class="co-ship-time">1–2 ngày làm việc</span></div>
+            <span class="co-ship-price">$9.99</span>
+          </label>
+        </div>
+        <div class="co-nav-row">
+          <button class="co-btn-back" onclick="goCheckoutStep(1)">← Quay Lại</button>
+          <button class="co-btn-next" onclick="goCheckoutStep(3)">Tiếp Tục → Thanh Toán</button>
+        </div>
+      </div>
+
+      <!--Payment -->
+      <div class="co-page" id="co-page-3" style="display:none">
+        <h2 class="co-title">Thông Tin Thanh Toán</h2>
+        <div class="co-pay-methods">
+          <button class="co-pay-tab active" id="pay-tab-card" onclick="selectPayMethod('card')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+            Thẻ tín dụng / ghi nợ
+          </button>
+          <button class="co-pay-tab" id="pay-tab-cod" onclick="selectPayMethod('cod')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+            Tiền mặt khi nhận hàng
+          </button>
+          <button class="co-pay-tab" id="pay-tab-momo" onclick="selectPayMethod('momo')">
+            <img src="momo.png" alt="MoMo" width="16" height="16">
+            MoMo
+          </button>
+        </div>
+
+        <div id="pay-form-card">
+          <div class="co-card-preview" id="cardPreview">
+            <div class="cp-chip"></div>
+            <div class="cp-number" id="cpNumber">•••• •••• •••• ••••</div>
+            <div class="cp-bottom">
+              <div><span class="cp-lbl">Tên chủ thẻ</span><span class="cp-val" id="cpName">NGUYEN VAN AN</span></div>
+              <div><span class="cp-lbl">Hết hạn</span><span class="cp-val" id="cpExp">MM/YY</span></div>
+            </div>
+          </div>
+          <div class="co-form-grid">
+            <div class="co-field co-full">
+              <label class="co-label">Số thẻ</label>
+              <input class="co-input" type="text" id="cardNum" maxlength="19" placeholder="1234 5678 9012 3456" oninput="formatCard(this)">
+            </div>
+            <div class="co-field co-half">
+              <label class="co-label">Tên chủ thẻ</label>
+              <input class="co-input" type="text" id="cardName" placeholder="NGUYEN VAN AN" oninput="document.getElementById('cpName').textContent=this.value.toUpperCase()||'NGUYEN VAN AN'">
+            </div>
+            <div class="co-field co-quarter">
+              <label class="co-label">Hết hạn</label>
+              <input class="co-input" type="text" id="cardExp" maxlength="5" placeholder="MM/YY" oninput="formatExp(this)">
+            </div>
+            <div class="co-field co-quarter">
+              <label class="co-label">CVV</label>
+              <input class="co-input" type="password" id="cardCvv" maxlength="4" placeholder="•••">
+            </div>
+          </div>
+        </div>
+
+        <div id="pay-form-cod" style="display:none">
+          <div class="co-cod-box">
+            <div class="co-cod-icon"></div>
+            <p class="co-cod-title">Thanh toán khi nhận hàng</p>
+            <p class="co-cod-sub">Vui lòng chuẩn bị đúng số tiền <strong id="codAmount">$0</strong> khi nhân viên giao hàng đến.</p>
+          </div>
+        </div>
+
+        <div id="pay-form-momo" style="display:none">
+          <div class="co-cod-box">
+            <div class="co-cod-icon" style="font-size:2.5rem"></div>
+            <p class="co-cod-title">Thanh toán qua MoMo</p>
+            <p class="co-cod-sub">Quét mã QR hoặc nhập số điện thoại MoMo để hoàn tất thanh toán.</p>
+            <div class="co-momo-qr">
+              <div class="co-qr-placeholder">
+                <div class="qr-pattern"></div>
+                <p style="font-size:.65rem;color:var(--grey-mid);margin-top:8px">Quét bằng ứng dụng MoMo</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="co-order-final">
+          <div class="co-sum-row"><span>Sản phẩm</span><span id="finalSubtotal">$0</span></div>
+          <div class="co-sum-row"><span>Vận chuyển</span><span id="finalShip">Miễn phí</span></div>
+          <div class="co-sum-row co-sum-total"><span>Tổng thanh toán</span><span id="finalTotal">$0</span></div>
+        </div>
+
+        <div class="co-nav-row">
+          <button class="co-btn-back" onclick="goCheckoutStep(2)">← Quay Lại</button>
+          <button class="co-btn-next co-btn-pay" onclick="doPlaceOrder()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Đặt Hàng Ngay
+          </button>
+        </div>
+      </div>
+
+      <!--Confirmation -->
+      <div class="co-page" id="co-page-4" style="display:none">
+        <div class="co-confirm">
+          <div class="co-confirm-icon">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <h2 class="co-confirm-title">Đặt Hàng Thành Công!</h2>
+          <p class="co-confirm-sub">Cảm ơn bạn đã đặt hàng tại Beats. Chúng tôi sẽ xác nhận qua email trong vòng 24 giờ.</p>
+          <div class="co-order-code">
+            <span class="co-oc-lbl">Mã đơn hàng</span>
+            <span class="co-oc-val" id="orderCode">#BT-000000</span>
+          </div>
+          <div class="co-confirm-items" id="confirmItems"></div>
+          <div class="co-confirm-actions">
+            <button class="co-btn-next" onclick="closeCheckout();clearCart()">Tiếp Tục Mua Sắm</button>
+            <button class="co-btn-back" onclick="openUserPanel()">Xem Đơn Hàng</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--  USER ACCOUNT PANEL -->
+<div class="account-overlay" id="accountOverlay">
+  <div class="account-backdrop" onclick="closeUserPanel()"></div>
+  <div class="account-panel">
+    <div class="account-header">
+      <h3 class="account-title">Tài Khoản</h3>
+      <button class="panel-close-btn" onclick="closeUserPanel()">&#x2715;</button>
+    </div>
+
+    <!-- Guest state -->
+    <div id="accountGuest" style="display:none">
+      <div class="acc-guest">
+        <div class="acc-guest-icon">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--grey-mid)" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <p class="acc-guest-title">Bạn chưa đăng nhập</p>
+        <p class="acc-guest-sub">Đăng nhập để xem lịch sử đơn hàng và quản lý tài khoản.</p>
+        <button class="acc-btn-login" onclick="closeUserPanel();openAuth()">Đăng Nhập / Đăng Ký</button>
+      </div>
+    </div>
+
+    <!-- Logged in state -->
+    <div id="accountLoggedIn" style="display:none">
+      <div class="acc-profile-banner">
+        <div class="acc-avatar" id="accAvatar">N</div>
+        <div class="acc-profile-info">
+          <p class="acc-name" id="accName">Người Dùng</p>
+          <p class="acc-email" id="accEmail"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="83f6f0e6f1c3e6eee2eaefade0ecee">[email&#160;protected]</a></p>
+          <span class="acc-badge-member">Thành viên Beats</span>
+        </div>
+      </div>
+
+      <div class="acc-tabs">
+        <button class="acc-tab active" id="acctab-orders" onclick="switchAccTab('orders')">Đơn Hàng</button>
+        <button class="acc-tab" id="acctab-profile" onclick="switchAccTab('profile')">Thông Tin</button>
+        <button class="acc-tab" id="acctab-security" onclick="switchAccTab('security')">Bảo Mật</button>
+      </div>
+
+      <!-- Orders tab -->
+      <div class="acc-page" id="accpage-orders">
+        <div id="accOrderList"></div>
+      </div>
+
+      <!-- Profile tab -->
+      <div class="acc-page" id="accpage-profile" style="display:none">
+        <div class="acc-form">
+          <div class="co-field co-full"><label class="co-label">Họ và tên</label><input class="co-input" type="text" id="profName" placeholder="Nguyễn Văn An"></div>
+          <div class="co-field co-full"><label class="co-label">Email</label><input class="co-input" type="email" id="profEmail" placeholder="your@email.com"></div>
+          <div class="co-field co-full"><label class="co-label">Số điện thoại</label><input class="co-input" type="tel" id="profPhone" placeholder="+84 __ ___ ____"></div>
+          <div class="co-field co-full"><label class="co-label">Địa chỉ mặc định</label><input class="co-input" type="text" id="profAddr" placeholder="Số nhà, tên đường, thành phố"></div>
+          <button class="auth-submit" style="margin-top:12px" onclick="saveProfile()">Lưu Thông Tin</button>
+        </div>
+      </div>
+
+      <!-- Security tab -->
+      <div class="acc-page" id="accpage-security" style="display:none">
+        <div class="acc-form">
+          <div class="co-field co-full"><label class="co-label">Mật khẩu hiện tại</label><input class="co-input" type="password" id="pwdCurrent" placeholder="••••••••"></div>
+          <div class="co-field co-full"><label class="co-label">Mật khẩu mới</label><input class="co-input" type="password" id="pwdNew" placeholder="Tối thiểu 8 ký tự"></div>
+          <div class="co-field co-full"><label class="co-label">Xác nhận mật khẩu mới</label><input class="co-input" type="password" id="pwdConfirm" placeholder="Nhập lại mật khẩu mới"></div>
+          <button class="auth-submit" style="margin-top:12px" onclick="changePassword()">Đổi Mật Khẩu</button>
+        </div>
+        <div class="acc-logout-wrap">
+          <button class="acc-logout-btn" onclick="doLogout()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            Đăng Xuất
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--  CONTACT OVERLAY  -->
+<div class="contact-overlay" id="contactOverlay">
+  <div class="contact-backdrop" onclick="closeContact()"></div>
+  <div class="contact-modal">
+    <button class="contact-close" onclick="closeContact()">&#x2715; Đóng</button>
+    <div class="contact-inner">
+      <!-- LEFT: Info -->
+      <div class="contact-left">
+        <span class="contact-left-label">Get in Touch</span>
+        <h2 class="contact-left-title">Liên Hệ<br>Với Chúng Tôi</h2>
+        <p class="contact-left-desc">Hãy liên hệ với chúng tôi để được tư vấn sản phẩm, hỗ trợ kỹ thuật, hoặc bất kỳ câu hỏi nào về Beats.</p>
+        <div class="contact-info-items">
+          <div class="contact-info-item">
+            <div class="ci-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.5 12.37 19.79 19.79 0 0 1 1.1 3.74a2 2 0 0 1 1.99-2.16h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.18 6.18l1.43-1.43a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+            <div>
+              <p class="ci-label">Hotline miễn phí</p>
+              <p class="ci-val">1800-BEATS (1800-23287)<br><span style="font-size:.72rem;color:var(--grey-mid)">Thứ Hai – Chủ Nhật, 8:00–22:00</span></p>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="ci-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+            <div>
+              <p class="ci-label">Email hỗ trợ</p>
+              <p class="ci-val"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="6b181e1b1b04191f2b090e0a1f18451d05">[email&#160;protected]</a><br><span style="font-size:.72rem;color:var(--grey-mid)">Phản hồi trong vòng 2 giờ</span></p>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="ci-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div>
+              <p class="ci-label">Cơ sở 1 — Hà Nội</p>
+              <p class="ci-val">15 Tràng Tiền, Hoàn Kiếm<br><span style="font-size:.72rem;color:var(--grey-mid)">T2–CN 9:00–21:00</span></p>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="ci-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div>
+              <p class="ci-label">Cơ sở 2 — TP.HCM</p>
+              <p class="ci-val">72 Lê Lợi, Q.1, TP. Hồ Chí Minh<br><span style="font-size:.72rem;color:var(--grey-mid)">T2–CN 9:00–22:00</span></p>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="ci-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div>
+              <p class="ci-label">Cơ sở 3 — Đà Nẵng</p>
+              <p class="ci-val">28 Bạch Đằng, Hải Châu<br><span style="font-size:.72rem;color:var(--grey-mid)">T2–T7 9:00–21:00</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Map form -->
+      <div class="contact-right">
+        <p class="contact-right-title">Bản đồ cửa hàng</p>
+        <div class="contact-map">
+          <div class="contact-map-bg"></div>
+          <div class="contact-map-city">
+            <p>VIETNAM</p>
+          </div>
+          <div style="position:absolute;bottom:8px;right:10px;font-size:.58rem;color:var(--grey-mid);letter-spacing:.08em;text-transform:uppercase">3 Showrooms</div>
+        </div>
+        <p class="contact-right-title" style="margin-top:4px">Gửi tin nhắn cho chúng tôi</p>
+        <div class="cform" id="contactForm">
+          <div class="cform-row">
+            <div class="cf-field">
+              <label class="cf-label">Họ và tên *</label>
+              <input class="cf-input" type="text" id="cfName" placeholder="Nguyễn Văn An">
+            </div>
+            <div class="cf-field">
+              <label class="cf-label">Số điện thoại</label>
+              <input class="cf-input" type="tel" id="cfPhone" placeholder="+84 __ ___ ____">
+            </div>
+          </div>
+          <div class="cf-field">
+            <label class="cf-label">Email *</label>
+            <input class="cf-input" type="email" id="cfEmail" placeholder="your@email.com">
+          </div>
+          <div class="cf-field">
+            <label class="cf-label">Chủ đề</label>
+            <select class="cf-input" id="cfSubject">
+              <option value="">Chọn chủ đề…</option>
+              <option>Tư vấn sản phẩm</option>
+              <option>Hỗ trợ kỹ thuật</option>
+              <option>Bảo hành & sửa chữa</option>
+              <option>Đơn hàng & vận chuyển</option>
+              <option>Đổi trả & hoàn tiền</option>
+              <option>Hợp tác kinh doanh</option>
+              <option>Khác</option>
+            </select>
+          </div>
+          <div class="cf-field">
+            <label class="cf-label">Nội dung *</label>
+            <textarea class="cf-input cf-textarea" id="cfMessage" placeholder="Mô tả vấn đề hoặc câu hỏi của bạn…"></textarea>
+          </div>
+          <button class="cf-submit" onclick="sendContactForm()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            Gửi Tin Nhắn
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <div class="toast-title" id="toastTitle">Đã thêm vào giỏ hàng</div>
+  <div class="toast-sub" id="toastSub">Beats Studio Pro</div>
+</div>
+
+<!--  HERO -->
+<section class="hero" id="hero">
+  <canvas class="hero-particles" id="heroParticles"></canvas>
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-orb hero-orb-3"></div>
+  <div class="hero-bg-gradient"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-left">
+      <span class="hero-eyebrow">New</span>
+      <h1 class="hero-title" id="heroTitle">
+        <span>Beats</span><span>Solo&#xB3;</span><span>Wireless</span>
+      </h1>
+      <p class="hero-subtitle" id="heroSub">True Wireless On-Ear Headphones</p>
+    </div>
+    <div class="hero-right" id="heroRight">
+      <div class="headphone-visual">
+        <img src="beats-headphone.png" alt="Beats Solo³ Wireless" class="headphone-img">
+      </div>
+      <div class="hero-actions">
+        <button class="action-box" onclick="openModal('modal-p2')">Shop Now <span class="action-arrow">&#8594;</span></button>
+        <button class="action-box">Watch the Video <span class="action-arrow">&#9654;</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span>Pure Active Noise Cancelling</span><span class="dot">&#10022;</span>
+    <span>40H Battery Life</span><span class="dot">&#10022;</span>
+    <span>Spatial Audio</span><span class="dot">&#10022;</span>
+    <span>Apple W1 Chip</span><span class="dot">&#10022;</span>
+    <span>Fast Fuel Charging</span><span class="dot">&#10022;</span>
+    <span>Wireless Freedom</span><span class="dot">&#10022;</span>
+    <span>Studio Quality Sound</span><span class="dot">&#10022;</span>
+    <span>Pure Active Noise Cancelling</span><span class="dot">&#10022;</span>
+    <span>40H Battery Life</span><span class="dot">&#10022;</span>
+    <span>Spatial Audio</span><span class="dot">&#10022;</span>
+    <span>Apple W1 Chip</span><span class="dot">&#10022;</span>
+    <span>Fast Fuel Charging</span><span class="dot">&#10022;</span>
+    <span>Wireless Freedom</span><span class="dot">&#10022;</span>
+    <span>Studio Quality Sound</span><span class="dot">&#10022;</span>
+  </div>
+</div>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item reveal"><div class="stat-val"><span id="stat1">0</span>+</div><div class="stat-label">Sản phẩm chính hãng</div></div>
+  <div class="stat-item reveal" style="transition-delay:.1s"><div class="stat-val"><span id="stat2">0</span>K+</div><div class="stat-label">Khách hàng hài lòng</div></div>
+  <div class="stat-item reveal" style="transition-delay:.2s"><div class="stat-val"><span id="stat3">0</span></div><div class="stat-label">Năm kinh nghiệm</div></div>
+  <div class="stat-item reveal" style="transition-delay:.3s"><div class="stat-val"><span id="stat4">0</span></div><div class="stat-label">Showroom toàn quốc</div></div>
+</div>
+<section class="section">
+  <div class="reveal">
+    <p class="section-label">What's New</p>
+    <h2 class="section-title">Latest Collection</h2>
+    <p class="section-desc">Explore the full Beats lineup — from over-ear to in-ear, engineered for every listening mode and every lifestyle.</p>
+  </div>
+  <div class="collection-grid">
+    <div class="col-card reveal">
+      <div class="col-img"><img src="Beats-Studio-Pro.png" alt="Studio Pro"></div>
+      <div class="col-card-inner">
+        <span class="col-label">Studio Pro</span>
+        <button class="col-btn" onclick="openModal('modal-p1')">Shop</button>
+      </div>
+    </div>
+    <div class="col-card reveal">
+      <div class="col-img"><img src="Beats_Fit_Pro.png" alt="Fit Pro"></div>
+      <div class="col-card-inner">
+        <span class="col-label">Fit Pro</span>
+        <button class="col-btn" onclick="openModal('modal-p5')">Shop</button>
+      </div>
+    </div>
+    <div class="col-card reveal">
+      <div class="col-img"><img src="Powerbeats_Pro.png" alt="Powerbeats Pro"></div>
+      <div class="col-card-inner">
+        <span class="col-label">Powerbeats</span>
+        <button class="col-btn" onclick="openModal('modal-p4')">Shop</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURE SPLIT -->
+<div class="feature-split">
+  <div class="feature-left reveal-left">
+    <h2 class="feature-title">Find the Sound of Your Choice</h2>
+    <p class="feature-desc">Every Beats product is tuned by artists and engineers who understand what music should feel like. Premium drivers, spatial audio, and adaptive EQ deliver sound the way it was meant to be heard.</p>
+    <div class="feature-tags">
+      <span class="tag">Active Noise Cancelling</span><span class="tag">Spatial Audio</span>
+      <span class="tag">40h Battery</span><span class="tag">Fast Fuel</span><span class="tag">USB-C</span>
+    </div>
+    <button class="btn-primary">Explore All</button>
+  </div>
+  <div class="feature-right reveal-right">
+    <div class="feature-visual">
+      <div class="feature-headphone-ring"></div>
+      <div class="feature-headphone-ring"></div>
+      <svg class="feature-hd-shape" viewBox="0 0 180 200" fill="none">
+        <image href="beats-headphone.png" alt="Headphone Shape" class="feature-hd-img" width="100%" height="100%">
+        </image>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- ALL PRODUCTS -->
+<section class="products-section" id="productsSection">
+  <div class="products-header">
+    <div class="reveal"><p class="section-label">Our Range</p><h2 class="section-title dark">Tất Cả Sản Phẩm</h2></div>
+    <p class="sort-note reveal">6 dòng sản phẩm. Một triết lý âm thanh.</p>
+  </div>
+  <!-- CATEGORY FILTERS -->
+  <div class="cat-filter-wrap reveal">
+    <div class="cat-filters">
+      <button class="cat-btn active" data-cat="all" onclick="filterCat('all',this)"><span class="cat-icon"></span> Tất Cả</button>
+      <button class="cat-btn" data-cat="Over-Ear" onclick="filterCat('Over-Ear',this)"><span class="cat-icon"></span> Over-Ear</button>
+      <button class="cat-btn" data-cat="On-Ear" onclick="filterCat('On-Ear',this)"><span class="cat-icon"></span> On-Ear</button>
+      <button class="cat-btn" data-cat="True Wireless" onclick="filterCat('True Wireless',this)"><span class="cat-icon"></span> True Wireless</button>
+      <button class="cat-btn" data-cat="Sport" onclick="filterCat('Sport',this)"><span class="cat-icon"></span> Sport</button>
+      <button class="cat-btn" data-cat="In-Ear" onclick="filterCat('In-Ear',this)"><span class="cat-icon"></span> In-Ear</button>
+    </div>
+    <div class="cat-count" id="catCount">6 sản phẩm</div>
+  </div>
+  <div class="products-grid">
+
+    <!--Studio Pro -->
+    <div class="product-card reveal" data-name="Beats Studio Pro" data-type="Over-Ear" data-price="349" data-tags="over-ear anc noise cancelling wireless studio pro premium usb-c transparency headphones">
+      <div class="product-img-wrap"><img src="Beats-Studio-Pro.png" alt="Beats Studio Pro"></div>
+      <div class="product-info">
+        <p class="product-tag">Over-Ear</p>
+        <p class="product-name">Beats Studio Pro</p>
+        <p class="product-price">Từ <strong>$349</strong></p>
+        <div class="quick-add">
+          <button class="wishlist-btn" onclick="quickWish('p1','Beats Studio Pro','Over-Ear','Beats-Studio-Pro.png',349,this)">&#9825;</button>
+          <button class="view-btn" onclick="openModal('modal-p1')">Xem Chi Tiết</button>
+          <button class="add-btn" onclick="quickCart('Beats Studio Pro','Over-Ear','Beats-Studio-Pro.png',349)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!--Solo³ -->
+    <div class="product-card reveal" data-name="Beats Solo³ Wireless" data-type="On-Ear" data-price="199" data-tags="on-ear solo wireless w1 chip bluetooth 40h battery fast fuel headphones">
+      <div class="product-img-wrap"><img src="Beats_Solo³_Wireless.png" alt="Beats Solo³ Wireless"></div>
+      <div class="product-info">
+        <p class="product-tag">On-Ear</p>
+        <p class="product-name">Beats Solo&#xB3; Wireless</p>
+        <p class="product-price">Từ <strong>$199</strong></p>
+        <div class="quick-add">
+          <button class="wishlist-btn" onclick="quickWish('p2','Beats Solo³ Wireless','On-Ear','Beats_Solo³_Wireless.png',199,this)">&#9825;</button>
+          <button class="view-btn" onclick="openModal('modal-p2')">Xem Chi Tiết</button>
+          <button class="add-btn" onclick="quickCart('Beats Solo³ Wireless','On-Ear','Beats_Solo³_Wireless.png',199)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!--Studio Buds+ -->
+    <div class="product-card reveal" data-name="Beats Studio Buds+" data-type="True Wireless" data-price="169" data-tags="earbuds true wireless studio buds anc noise cancelling in-ear transparency 36h compact">
+      <div class="product-img-wrap"><img src="Beats_Studio_Buds_.png" alt="Beats Studio Buds+"></div>
+      <div class="product-info">
+        <p class="product-tag">True Wireless</p>
+        <p class="product-name">Beats Studio Buds+</p>
+        <p class="product-price">Từ <strong>$169</strong></p>
+        <div class="quick-add">
+          <button class="wishlist-btn" onclick="quickWish('p3','Beats Studio Buds+','True Wireless','Beats_Studio_Buds_.png',169,this)">&#9825;</button>
+          <button class="view-btn" onclick="openModal('modal-p3')">Xem Chi Tiết</button>
+          <button class="add-btn" onclick="quickCart('Beats Studio Buds+','True Wireless','Beats_Studio_Buds_.png',169)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!--Powerbeats Pro -->
+    <div class="product-card reveal" data-name="Powerbeats Pro" data-type="Sport" data-price="249" data-tags="sport workout powerbeats fitness ear hook sweat resistant water wireless 9h gym running">
+      <div class="product-img-wrap"><img src="Powerbeats_Pro.png" alt="Powerbeats Pro"></div>
+      <div class="product-info">
+        <p class="product-tag">Sport</p>
+        <p class="product-name">Powerbeats Pro</p>
+        <p class="product-price">Từ <strong>$249</strong></p>
+        <div class="quick-add">
+          <button class="wishlist-btn" onclick="quickWish('p4','Powerbeats Pro','Sport','Powerbeats_Pro.png',249,this)">&#9825;</button>
+          <button class="view-btn" onclick="openModal('modal-p4')">Xem Chi Tiết</button>
+          <button class="add-btn" onclick="quickCart('Powerbeats Pro','Sport','Powerbeats_Pro.png',249)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fit Pro -->
+    <div class="product-card reveal" data-name="Beats Fit Pro" data-type="True Wireless" data-price="199" data-tags="fit pro sport workout earbuds anc noise cancelling wingtip wireless spatial audio head tracking">
+      <div class="product-img-wrap"><img src="Beats_Fit_Pro.png" alt="Beats Fit Pro"></div>
+      <div class="product-info">
+        <p class="product-tag">True Wireless</p>
+        <p class="product-name">Beats Fit Pro</p>
+        <p class="product-price">Từ <strong>$199</strong></p>
+        <div class="quick-add">
+          <button class="wishlist-btn" onclick="quickWish('p5','Beats Fit Pro','True Wireless','Beats_Fit_Pro.png',199,this)">&#9825;</button>
+          <button class="view-btn" onclick="openModal('modal-p5')">Xem Chi Tiết</button>
+          <button class="add-btn" onclick="quickCart('Beats Fit Pro','True Wireless','Beats_Fit_Pro.png',199)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!--Flex -->
+    <div class="product-card reveal" data-name="Beats Flex" data-type="In-Ear" data-price="49" data-tags="flex in-ear wired cable budget affordable usb-c magnet 12h lightweight">
+      <div class="product-img-wrap"><img src="Beats_Flex.png" alt="Beats Flex"></div>
+      <div class="product-info">
+        <p class="product-tag">In-Ear</p>
+        <p class="product-name">Beats Flex</p>
+        <p class="product-price">Từ <strong>$49</strong></p>
+        <div class="quick-add">
+          <button class="wishlist-btn" onclick="quickWish('p6','Beats Flex','In-Ear','Beats_Flex.png',49,this)">&#9825;</button>
+          <button class="view-btn" onclick="openModal('modal-p6')">Xem Chi Tiết</button>
+          <button class="add-btn" onclick="quickCart('Beats Flex','In-Ear','Beats_Flex.png',49)">+</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- STORY BANNER -->
+<section class="story-banner">
+  <div class="story-bg"></div><div class="story-grid-lines"></div>
+  <div class="story-red-accent"></div><div class="story-overlay"></div>
+  <div class="story-content">
+    <h2 class="story-title reveal">The Science Behind Our Sound</h2>
+    <p class="story-desc reveal">Every Beats product is engineered from the ground up with one purpose: to deliver music exactly as the artist intended.</p>
+    <button class="btn-outline reveal">Read Our Story</button>
+  </div>
+</section>
+
+<!--  CATEGORIES SHOWCASE  -->
+<section class="cat-showcase-section">
+  <div class="reveal" style="text-align:center;margin-bottom:48px">
+    <p class="section-label" style="text-align:center">Browse by Category</p>
+    <h2 class="section-title" style="text-align:center">Danh Mục Sản Phẩm</h2>
+  </div>
+  <div class="cat-showcase-grid">
+    <div class="cat-tile reveal cat-tile-lg" onclick="filterCat('Over-Ear',null);navTo('productsSection')">
+      <div class="cat-tile-bg" style="background:linear-gradient(135deg,#1a1a1a,#2d1a1a)"></div>
+      <div class="cat-tile-img"><img src="Beats-Studio-Pro.png" alt="Over-Ear"></div>
+      <div class="cat-tile-info"><span class="cat-tile-sub">Premium Sound</span><h3 class="cat-tile-title">Over-Ear</h3><p class="cat-tile-desc">Chụp tai cao cấp — âm thanh bao trùm, ANC đỉnh cao</p><span class="cat-tile-cta">Khám Phá →</span></div>
+    </div>
+    <div class="cat-tile reveal" onclick="filterCat('True Wireless',null);navTo('productsSection')">
+      <div class="cat-tile-bg" style="background:linear-gradient(135deg,#1a1a2d,#0a0a1a)"></div>
+      <div class="cat-tile-img"><img src="Beats_Studio_Buds_.png" alt="True Wireless"></div>
+      <div class="cat-tile-info"><span class="cat-tile-sub">Wire-Free</span><h3 class="cat-tile-title">True Wireless</h3><p class="cat-tile-desc">Earbuds không dây — tự do hoàn toàn</p><span class="cat-tile-cta">Khám Phá →</span></div>
+    </div>
+    <div class="cat-tile reveal" onclick="filterCat('Sport',null);navTo('productsSection')">
+      <div class="cat-tile-bg" style="background:linear-gradient(135deg,#1a2d1a,#0a1a0a)"></div>
+      <div class="cat-tile-img"><img src="Powerbeats_Pro.png" alt="Sport"></div>
+      <div class="cat-tile-info"><span class="cat-tile-sub">For Athletes</span><h3 class="cat-tile-title">Sport</h3><p class="cat-tile-desc">Bám chắc, kháng mồ hôi — dành cho vận động viên</p><span class="cat-tile-cta">Khám Phá →</span></div>
+    </div>
+    <div class="cat-tile reveal" onclick="filterCat('In-Ear',null);navTo('productsSection')">
+      <div class="cat-tile-bg" style="background:linear-gradient(135deg,#2d2d1a,#1a1a0a)"></div>
+      <div class="cat-tile-img"><img src="Beats_Flex.png" alt="In-Ear"></div>
+      <div class="cat-tile-info"><span class="cat-tile-sub">Budget Friendly</span><h3 class="cat-tile-title">In-Ear</h3><p class="cat-tile-desc">Âm thanh Beats chất lượng với giá phải chăng</p><span class="cat-tile-cta">Khám Phá →</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SERVICES ═══ -->
+<section class="services-section" id="services">
+  <div class="reveal" style="text-align:center;margin-bottom:48px">
+    <p class="section-label" style="text-align:center">Why Choose Beats</p>
+    <h2 class="section-title" style="text-align:center">Dịch Vụ Của Chúng Tôi</h2>
+    <p class="section-desc" style="text-align:center;max-width:520px;margin:12px auto 0">Chúng tôi cam kết mang đến trải nghiệm hoàn hảo từ khi mua đến suốt vòng đời sản phẩm.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="svc-icon-wrap"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="1.8" stroke-linecap="round"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+      <h3 class="svc-title">Giao Hàng Miễn Phí</h3>
+      <p class="svc-desc">Miễn phí vận chuyển toàn quốc cho mọi đơn hàng trên $50. Giao nhanh 1–2 ngày tại TP.HCM và Hà Nội.</p>
+      <ul class="svc-list"><li>Toàn quốc — 3 đến 5 ngày</li><li>Nhanh — 1 đến 2 ngày làm việc</li><li>Theo dõi đơn hàng real-time</li></ul>
+    </div>
+    <div class="service-card reveal" style="transition-delay:.08s">
+      <div class="svc-icon-wrap"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="1.8" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <h3 class="svc-title">Bảo Hành Chính Hãng</h3>
+      <p class="svc-desc">Tất cả sản phẩm Beats được bảo hành 12 tháng chính hãng. Hỗ trợ đổi mới nếu lỗi nhà sản xuất.</p>
+      <ul class="svc-list"><li>12 tháng bảo hành toàn diện</li><li>Hỗ trợ kỹ thuật ưu tiên</li><li>Chứng nhận Apple Authorized</li></ul>
+    </div>
+    <div class="service-card reveal" style="transition-delay:.16s">
+      <div class="svc-icon-wrap"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="1.8" stroke-linecap="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.09"/></svg></div>
+      <h3 class="svc-title">Đổi Trả 30 Ngày</h3>
+      <p class="svc-desc">Không hài lòng? Trả lại trong 30 ngày, hoàn tiền 100% không điều kiện.</p>
+      <ul class="svc-list"><li>30 ngày đổi trả miễn phí</li><li>Hoàn tiền trong 3–5 ngày</li><li>Không cần giải thích lý do</li></ul>
+    </div>
+    <div class="service-card reveal" style="transition-delay:.24s">
+      <div class="svc-icon-wrap"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="1.8" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.5 12.37 19.79 19.79 0 0 1 1.1 3.74a2 2 0 0 1 1.99-2.16h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.18 6.18l1.43-1.43a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+      <h3 class="svc-title">Hỗ Trợ 24/7</h3>
+      <p class="svc-desc">Đội ngũ chăm sóc khách hàng luôn sẵn sàng qua chat, email hoặc hotline mọi lúc mọi nơi.</p>
+      <ul class="svc-list"><li>Live chat phản hồi dưới 2 phút</li><li>Hotline 1800-BEATS miễn cước</li><li>Email <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="1e6d6b6e6e716c6a5e7c7b7f6a6d306870">[email&#160;protected]</a></li></ul>
+    </div>
+    <div class="service-card reveal" style="transition-delay:.32s">
+      <div class="svc-icon-wrap"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg></div>
+      <h3 class="svc-title">Thanh Toán An Toàn</h3>
+      <p class="svc-desc">Mã hóa SSL 256-bit. Hỗ trợ thẻ tín dụng, MoMo, VNPAY, ZaloPay và COD.</p>
+      <ul class="svc-list"><li>Thẻ Visa / Mastercard / JCB</li><li>MoMo · ZaloPay · VNPAY</li><li>COD toàn quốc</li></ul>
+    </div>
+    <div class="service-card reveal svc-cta-card" style="transition-delay:.40s">
+      <div class="svc-cta-content">
+        <h3 class="svc-cta-title">Trải Nghiệm Tại<br>Cửa Hàng</h3>
+        <p class="svc-cta-desc">Ghé thăm showroom Beats để nghe thử trực tiếp. Đội ngũ tư vấn chuyên nghiệp sẵn sàng.</p>
+        <button class="svc-cta-btn" onclick="openContact()">Tìm Cửa Hàng →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SUPPORT ═══ -->
+<section class="support-section" id="support">
+  <div class="support-inner">
+    <div class="support-left reveal-left">
+      <p class="section-label">Customer Care</p>
+      <h2 class="section-title" style="color:var(--white)">Chúng Tôi<br>Luôn Ở Đây</h2>
+      <p class="support-desc">Có câu hỏi về sản phẩm? Cần hỗ trợ kỹ thuật? Chúng tôi luôn sẵn sàng giúp bạn.</p>
+      <div class="support-contacts">
+        <div class="support-contact-item">
+          <div class="sci-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.5 12.37 19.79 19.79 0 0 1 1.1 3.74a2 2 0 0 1 1.99-2.16h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.18 6.18l1.43-1.43a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+          <div><p class="sci-label">Hotline</p><p class="sci-val">1800-BEATS (miễn phí)</p></div>
+        </div>
+        <div class="support-contact-item">
+          <div class="sci-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <div><p class="sci-label">Email</p><p class="sci-val"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="e794929797889593a78582869394c99189">[email&#160;protected]</a></p></div>
+        </div>
+        <div class="support-contact-item">
+          <div class="sci-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          <div><p class="sci-label">Live Chat</p><p class="sci-val">Mở 8:00 – 22:00 hàng ngày</p></div>
+        </div>
+      </div>
+      <div class="support-btns">
+        <button class="auth-submit" style="width:auto;padding:13px 28px" onclick="showToast('Live Chat đang mở!','Nhân viên sẽ phản hồi trong 2 phút')">Bắt Đầu Chat</button>
+        <button class="co-btn-back" style="padding:13px 22px" onclick="openContact()">Liên Hệ Ngay</button>
+      </div>
+    </div>
+    <div class="support-right reveal-right">
+      <div class="store-locator">
+        <p class="section-label" style="margin-bottom:16px">Showroom</p>
+        <div class="store-list">
+          <div class="store-item"><div class="store-dot"></div><div class="store-info"><p class="store-name">Beats Flagship — Hà Nội</p><p class="store-addr">15 Tràng Tiền, Hoàn Kiếm, Hà Nội</p><p class="store-hours">T2–CN: 9:00 – 21:00</p></div><span class="store-tag">Đang Mở</span></div>
+          <div class="store-item"><div class="store-dot"></div><div class="store-info"><p class="store-name">Beats Saigon — TP.HCM</p><p class="store-addr">72 Lê Lợi, Q.1, TP. Hồ Chí Minh</p><p class="store-hours">T2–CN: 9:00 – 22:00</p></div><span class="store-tag">Đang Mở</span></div>
+          <div class="store-item"><div class="store-dot" style="background:var(--grey-mid)"></div><div class="store-info"><p class="store-name">Beats Đà Nẵng</p><p class="store-addr">28 Bạch Đằng, Hải Châu, Đà Nẵng</p><p class="store-hours">T2–T7: 9:00 – 21:00</p></div><span class="store-tag" style="background:rgba(156,163,175,0.1);color:var(--grey-light);border-color:rgba(156,163,175,0.2)">Mở T2–T7</span></div>
+        </div>
+        <div class="store-map-placeholder">
+          <div class="map-grid"></div>
+          <div class="map-label">Bản đồ cửa hàng Beats Vietnam</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section class="blog-section" id="blogSection">
+  <div class="reveal" style="text-align:center">
+    <p class="section-label" style="text-align:center">From the Studio</p>
+    <h2 class="section-title" style="text-align:center">Latest News &amp; Reviews</h2>
+    <p class="section-desc" style="text-align:center;max-width:480px;margin:12px auto 0">Khám phá thế giới âm thanh — từ công nghệ, thiết kế đến văn hóa âm nhạc.</p>
+  </div>
+
+  <!-- Blog filter tabs -->
+  <div class="blog-filter-row reveal">
+    <button class="blog-ftab active" data-bcat="all" onclick="filterBlog('all',this)">Tất Cả</button>
+    <button class="blog-ftab" data-bcat="Review" onclick="filterBlog('Review',this)">Review</button>
+    <button class="blog-ftab" data-bcat="Tech" onclick="filterBlog('Tech',this)">Tech</button>
+    <button class="blog-ftab" data-bcat="Design" onclick="filterBlog('Design',this)">Design</button>
+    <button class="blog-ftab" data-bcat="Culture" onclick="filterBlog('Culture',this)">Culture</button>
+    <button class="blog-ftab" data-bcat="Guide" onclick="filterBlog('Guide',this)">Guide</button>
+  </div>
+
+  <div class="blog-grid" id="blogGrid">
+    <div class="blog-card reveal" data-bcat="Review" onclick="openBlogPost(0)"><div class="blog-img-wrap"><div class="blog-img bi-1"><div class="blog-img-overlay"></div></div></div><div class="blog-card-body"><p class="blog-cat">Review</p><h3 class="blog-title">Studio Pro Deep Dive</h3><p class="blog-excerpt">Is the Beats Studio Pro the most versatile over-ear headphone ever made? We put it to the test across 6 weeks of daily use.</p><div class="blog-footer-row"><p class="blog-meta">March 04, 2026</p><span class="blog-read-time">8 min read</span></div></div></div>
+    <div class="blog-card reveal" data-bcat="Tech" onclick="openBlogPost(1)"><div class="blog-img-wrap"><div class="blog-img bi-2"><div class="blog-img-overlay"></div></div></div><div class="blog-card-body"><p class="blog-cat">Tech</p><h3 class="blog-title">How ANC Actually Works</h3><p class="blog-excerpt">A look inside the algorithms that make Pure Adaptive Noise Cancelling so remarkably effective at filtering out the world.</p><div class="blog-footer-row"><p class="blog-meta">March 06, 2026</p><span class="blog-read-time">6 min read</span></div></div></div>
+    <div class="blog-card reveal" data-bcat="Design" onclick="openBlogPost(2)"><div class="blog-img-wrap"><div class="blog-img bi-3"><div class="blog-img-overlay"></div></div></div><div class="blog-card-body"><p class="blog-cat">Design</p><h3 class="blog-title">Color as Identity</h3><p class="blog-excerpt">Why Beats has always treated color not as decoration but as a fundamental expression of self and lifestyle.</p><div class="blog-footer-row"><p class="blog-meta">March 06, 2026</p><span class="blog-read-time">5 min read</span></div></div></div>
+    <div class="blog-card reveal" data-bcat="Culture" onclick="openBlogPost(3)"><div class="blog-img-wrap"><div class="blog-img bi-4"><div class="blog-img-overlay"></div></div></div><div class="blog-card-body"><p class="blog-cat">Culture</p><h3 class="blog-title">Athletes &amp; Sound</h3><p class="blog-excerpt">How elite performers use music to enter peak mental states before the biggest moments of their careers.</p><div class="blog-footer-row"><p class="blog-meta">March 07, 2026</p><span class="blog-read-time">7 min read</span></div></div></div>
+    <div class="blog-card reveal" data-bcat="Guide" onclick="openBlogPost(4)"><div class="blog-img-wrap"><div class="blog-img bi-5"><div class="blog-img-overlay"></div></div></div><div class="blog-card-body"><p class="blog-cat">Guide</p><h3 class="blog-title">Choosing Your Fit</h3><p class="blog-excerpt">In-ear, on-ear, or over-ear? Our comprehensive guide breaks down which Beats model fits your life best.</p><div class="blog-footer-row"><p class="blog-meta">March 07, 2026</p><span class="blog-read-time">10 min read</span></div></div></div>
+    <div class="blog-card reveal" data-bcat="Tech" onclick="openBlogPost(5)"><div class="blog-img-wrap"><div class="blog-img bi-6"><div class="blog-img-overlay"></div></div></div><div class="blog-card-body"><p class="blog-cat">Tech</p><h3 class="blog-title">The W1 Chip Story</h3><p class="blog-excerpt">How the Apple W1 chip transformed Bluetooth pairing and set a new standard for wireless audio devices.</p><div class="blog-footer-row"><p class="blog-meta">March 08, 2026</p><span class="blog-read-time">6 min read</span></div></div></div>
+    <div class="blog-card reveal" data-bcat="Review" onclick="openBlogPost(6)"><div class="blog-img-wrap"><div class="blog-img bi-7"><div class="blog-img-overlay"></div></div></div><div class="blog-card-body"><p class="blog-cat">Review</p><h3 class="blog-title">Powerbeats Pro vs Fit Pro</h3><p class="blog-excerpt">Two sport-focused earphones, one decision — which Beats is truly the king of the workout?</p><div class="blog-footer-row"><p class="blog-meta">March 09, 2026</p><span class="blog-read-time">9 min read</span></div></div></div>
+    <div class="blog-card reveal" data-bcat="Culture" onclick="openBlogPost(7)"><div class="blog-img-wrap"><div class="blog-img bi-8"><div class="blog-img-overlay"></div></div></div><div class="blog-card-body"><p class="blog-cat">Culture</p><h3 class="blog-title">Sound & the City</h3><p class="blog-excerpt">How urban living shapes our relationship with music and what it means to carve out sonic space in a noisy world.</p><div class="blog-footer-row"><p class="blog-meta">March 10, 2026</p><span class="blog-read-time">5 min read</span></div></div></div>
+    <div class="blog-card reveal" data-bcat="Guide" onclick="openBlogPost(8)"><div class="blog-img-wrap"><div class="blog-img bi-9"><div class="blog-img-overlay"></div></div></div><div class="blog-card-body"><p class="blog-cat">Guide</p><h3 class="blog-title">How to Care for Your Beats</h3><p class="blog-excerpt">Maximize the lifespan of your headphones with these essential maintenance and storage tips from our engineers.</p><div class="blog-footer-row"><p class="blog-meta">March 11, 2026</p><span class="blog-read-time">4 min read</span></div></div></div>
+  </div>
+  <div class="load-more-wrap"><button class="load-more reveal" onclick="showToast('Tất cả bài viết đã được hiển thị','Theo dõi chúng tôi để nhận bài mới!')">Load More Posts</button></div>
+</section>
+
+<!-- BLOG ARTICLE OVERLAY -->
+<div class="blog-overlay" id="blogOverlay">
+  <div class="blog-ov-backdrop" onclick="closeBlogPost()"></div>
+  <div class="blog-ov-modal">
+    <button class="blog-ov-close" onclick="closeBlogPost()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      Đóng
+    </button>
+    <div class="blog-ov-hero" id="blogOvHero"></div>
+    <div class="blog-ov-body">
+      <div class="blog-ov-meta" id="blogOvMeta"></div>
+      <h1 class="blog-ov-title" id="blogOvTitle"></h1>
+      <div class="blog-ov-content" id="blogOvContent"></div>
+      <div class="blog-ov-related">
+        <p class="blog-ov-related-title">Bài viết liên quan</p>
+        <div class="blog-ov-related-grid" id="blogOvRelated"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROMO BANNER -->
+<div class="promo-banner">
+  <div class="promo-left reveal-left">
+    <h2 class="promo-title">Save 20% on Select Models</h2>
+    <p class="promo-desc">Limited time. Get 20% off the full Studio Pro and Solo&#xB3; Wireless lineup.</p>
+    <button class="btn-white">Shop the Sale</button>
+  </div>
+  <div class="promo-right reveal-right"><div class="promo-visual"></div></div>
+</div>
+
+<!-- FOOTER LINKS -->
+<section class="subscribe-section">
+  <div class="reveal">
+    <p class="sub-col-title">Quick Links</p>
+    <ul class="sub-links">
+      <li><a href="#">Products</a></li><li><a href="#">Collections</a></li>
+      <li><a href="#">About Beats</a></li><li><a href="#">Blog</a></li><li><a href="#">Contact</a></li>
+    </ul>
+  </div>
+  <div class="reveal" style="transition-delay:.1s">
+    <p class="sub-col-title">Discover</p>
+    <ul class="sub-links">
+      <li><a href="#">New Arrivals</a></li><li><a href="#">Best Sellers</a></li>
+      <li><a href="#">Sale Items</a></li><li><a href="#">Gift Cards</a></li><li><a href="#">Lookbook</a></li>
+    </ul>
+  </div>
+  <div class="reveal" style="transition-delay:.2s">
+    <h2 class="subscribe-title">Stay Connected</h2>
+    <div class="email-wrap">
+      <input class="email-input" type="email" placeholder="Enter your email…">
+      <button class="email-submit">&#8594;</button>
+    </div>
+    <p class="sub-note"><strong>Be first to hear about new drops.</strong><br>Join the Beats community and get early access to exclusive releases and offers.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">
+    <img src="beats-logo.png" alt="Beats" style="width:24px;height:24px;object-fit:contain;filter:invert(1);">
+    Beats by Dre
+  </div>
+  <ul class="footer-nav">
+    <li><a href="#">Privacy Policy</a></li>
+    <li><a href="#">Terms of Use</a></li>
+    <li><a href="#">Shipping</a></li>
+    <li><a href="#">Returns</a></li>
+    <li><a href="#">Sitemap</a></li>
+  </ul>
+  <div class="footer-social">
+    <a class="social-icon" href="#">f</a>
+    <a class="social-icon" href="#">in</a>
+    <a class="social-icon" href="#">tw</a>
+    <a class="social-icon" href="#">yt</a>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+/* ─── AUDIO ─── */
+let _actx=null;
+const AC=()=>{ if(!_actx) _actx=new(window.AudioContext||window.webkitAudioContext)(); return _actx; };
+function tone(freq,type,dur,vol,atk){
+  try{
+    const ctx=AC(),o=ctx.createOscillator(),g=ctx.createGain();
+    o.connect(g);g.connect(ctx.destination);
+    o.type=type||'sine'; o.frequency.setValueAtTime(freq,ctx.currentTime);
+    g.gain.setValueAtTime(0,ctx.currentTime);
+    g.gain.linearRampToValueAtTime(vol||0.06,ctx.currentTime+(atk||0.008));
+    g.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+dur);
+    o.start(); o.stop(ctx.currentTime+dur+0.05);
+  }catch(e){}
+}
+function noise(dur,vol,hz){
+  try{
+    const ctx=AC(),buf=ctx.createBuffer(1,ctx.sampleRate*dur,ctx.sampleRate);
+    const d=buf.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1;
+    const src=ctx.createBufferSource(); src.buffer=buf;
+    const f=ctx.createBiquadFilter(); f.type='bandpass'; f.frequency.value=hz||1200; f.Q.value=0.7;
+    const g=ctx.createGain(); g.gain.setValueAtTime(vol||0.04,ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+dur);
+    src.connect(f);f.connect(g);g.connect(ctx.destination);
+    src.start(); src.stop(ctx.currentTime+dur+0.05);
+  }catch(e){}
+}
+const SFX={
+  click()     { tone(900,'sine',0.06,0.07,0.005); },
+  hover()     { tone(1400,'sine',0.03,0.022,0.004); },
+  searchOpen(){ [330,440,550,660].forEach((f,i)=>setTimeout(()=>tone(f,'sine',0.09,0.05,0.007),i*55)); },
+  searchClose(){ [550,440,330].forEach((f,i)=>setTimeout(()=>tone(f,'sine',0.07,0.04,0.007),i*45)); },
+  type()      { noise(0.025,0.02,2400); },
+  found(n)    { if(n===1){ tone(880,'sine',0.12,0.06,0.007); setTimeout(()=>tone(1320,'sine',0.1,0.05,0.007),80); } else { [440,550,660,880].forEach((f,i)=>setTimeout(()=>tone(f,'triangle',0.1,0.05,0.007),i*50)); } },
+  noResult()  { tone(180,'sawtooth',0.18,0.04,0.01); setTimeout(()=>tone(140,'sawtooth',0.15,0.03,0.01),100); },
+  spotlight() { [660,880,1100,1320].forEach((f,i)=>setTimeout(()=>tone(f,'sine',0.08,0.07,0.005),i*45)); },
+  addCart()   { tone(523,'triangle',0.12,0.09,0.005); setTimeout(()=>tone(659,'triangle',0.1,0.08,0.005),60); setTimeout(()=>tone(784,'triangle',0.09,0.07,0.005),120); setTimeout(()=>noise(0.06,0.03,800),50); },
+  wishOn()    { tone(880,'sine',0.07,0.08,0.006); setTimeout(()=>tone(1100,'sine',0.06,0.06,0.006),70); },
+  wishOff()   { tone(660,'sine',0.07,0.05,0.006); setTimeout(()=>tone(440,'sine',0.06,0.04,0.006),70); },
+  chip()      { tone(1100,'sine',0.05,0.055,0.005); noise(0.04,0.02,1800); },
+  panelOpen() { [440,550].forEach((f,i)=>setTimeout(()=>tone(f,'sine',0.1,0.05,0.007),i*60)); },
+};
+document.addEventListener('pointerdown',()=>AC(),{once:true});
+
+let _lastHv=0;
+document.addEventListener('mouseover',e=>{
+  if(Date.now()-_lastHv<80) return;
+  if(e.target.closest('button,a,.rc-card,.product-card,.col-card,.blog-card,.s-chip'))
+    { SFX.hover(); _lastHv=Date.now(); }
+});
+
+/* ─── CURSOR ─── */
+const cursor=document.getElementById('cursor'),ring=document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+(function animC(){
+  rx+=(mx-rx)*0.16; ry+=(my-ry)*0.16;
+  cursor.style.left=mx+'px'; cursor.style.top=my+'px';
+  ring.style.left=rx+'px';   ring.style.top=ry+'px';
+  requestAnimationFrame(animC);
+})();
+
+/* SCROLL REVEAL */
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+},{threshold:0.1,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.col-card,.product-card,.blog-card,.hero-title,.hero-subtitle,.hero-right')
+  .forEach(el=>obs.observe(el));
+
+const navbar=document.getElementById('navbar');
+window.addEventListener('scroll',()=>navbar.classList.toggle('scrolled',window.scrollY>50));
+const heroTitle=document.getElementById('heroTitle');
+window.addEventListener('scroll',()=>{ if(window.scrollY<700) heroTitle.style.transform=`translateY(${window.scrollY*0.2}px)`; },{passive:true});
+document.querySelectorAll('.product-card').forEach((el,i)=>{el.style.transitionDelay=i*0.07+'s';});
+
+/* ─── COLOR DOT SELECTION ─── */
+document.querySelectorAll('.pm-color-dot').forEach(dot=>{
+  dot.addEventListener('click',function(){
+    this.closest('.pm-color-opts').querySelectorAll('.pm-color-dot').forEach(d=>d.classList.remove('active'));
+    this.classList.add('active');
+    SFX.click();
+  });
+});
+
+/*
+   CART STATE
+ */
+let cartItems=[];
+let wishItems=[];
+
+function renderCart(){
+  const body=document.getElementById('cartBody');
+  const footer=document.getElementById('cartFooter');
+  const countEl=document.getElementById('cartCount');
+  const badge=document.getElementById('cartBadge');
+  const totalEl=document.getElementById('cartTotal');
+  const totalCount=cartItems.reduce((s,i)=>s+i.qty,0);
+  countEl.textContent=totalCount;
+  badge.textContent=totalCount;
+  badge.classList.toggle('show',totalCount>0);
+
+  if(!cartItems.length){
+    body.innerHTML=`<div class="panel-empty"><div class="panel-empty-icon"></div><p class="panel-empty-title">Giỏ hàng trống</p><p class="panel-empty-sub">Thêm sản phẩm yêu thích<br>vào giỏ hàng để bắt đầu.</p></div>`;
+    footer.style.display='none'; return;
+  }
+  footer.style.display='block';
+  const total=cartItems.reduce((s,i)=>s+i.price*i.qty,0);
+  totalEl.textContent='$'+total;
+  body.innerHTML=cartItems.map((item,idx)=>`
+    <div class="panel-item">
+      <div class="panel-item-img"><img src="${item.img}" alt="${item.name}"></div>
+      <div class="panel-item-info">
+        <p class="panel-item-type">${item.type}</p>
+        <p class="panel-item-name">${item.name}</p>
+        <p class="panel-item-price">$${item.price}</p>
+        <div class="qty-wrap">
+          <button class="qty-btn" onclick="updateQty(${idx},-1)">−</button>
+          <div class="qty-num">${item.qty}</div>
+          <button class="qty-btn" onclick="updateQty(${idx},1)">+</button>
+        </div>
+      </div>
+      <button class="panel-item-remove" onclick="removeCart(${idx})">&#x2715;</button>
+    </div>`).join('');
+}
+
+function addToCart(name,type,img,price,qty=1){
+  SFX.addCart();
+  const idx=cartItems.findIndex(i=>i.name===name);
+  if(idx>-1){ cartItems[idx].qty+=qty; } else { cartItems.push({name,type,img,price,qty}); }
+  renderCart();
+  showToast('Đã thêm vào giỏ hàng',name);
+}
+
+function removeCart(idx){
+  SFX.wishOff();
+  cartItems.splice(idx,1);
+  renderCart();
+}
+
+function updateQty(idx,delta){
+  cartItems[idx].qty+=delta;
+  if(cartItems[idx].qty<1) { removeCart(idx); return; }
+  SFX.click();
+  renderCart();
+}
+
+function checkout(){
+  SFX.spotlight();
+  closePanels();
+  openCheckout();
+}
+
+/* AUTH */
+let currentUser = null;
+let orderHistory = [];
+
+function openAuth(){
+  document.getElementById('authOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeAuth(){
+  document.getElementById('authOverlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+function switchAuthTab(tab){
+  document.getElementById('tab-login').classList.toggle('active',tab==='login');
+  document.getElementById('tab-register').classList.toggle('active',tab==='register');
+  document.getElementById('form-login').style.display=tab==='login'?'block':'none';
+  document.getElementById('form-register').style.display=tab==='register'?'block':'none';
+  SFX.click();
+}
+function doLogin(){
+  const email=document.getElementById('loginEmail').value.trim();
+  const pwd=document.getElementById('loginPassword').value;
+  if(!email||!pwd){ showToast('Vui lòng điền đầy đủ thông tin','Email và mật khẩu là bắt buộc'); return; }
+  const namePart = email.split('@')[0];
+  const displayName = namePart.charAt(0).toUpperCase()+namePart.slice(1);
+  currentUser = { name: displayName, email: email };
+  closeAuth();
+  updateUserNav();
+  showToast('Đăng nhập thành công!', 'Chào mừng trở lại, '+displayName);
+}
+function doSocialLogin(provider){
+  currentUser = { name: 'Beats Fan', email: 'fan@beats.com' };
+  closeAuth();
+  updateUserNav();
+  showToast('Đăng nhập qua '+provider+' thành công!','Chào mừng trở lại');
+}
+function doRegister(){
+  const fn=document.getElementById('regFirstName').value.trim();
+  const ln=document.getElementById('regLastName').value.trim();
+  const email=document.getElementById('regEmail').value.trim();
+  const pwd=document.getElementById('regPassword').value;
+  if(!fn||!email||!pwd){ showToast('Vui lòng điền đầy đủ thông tin','Tên, email và mật khẩu là bắt buộc'); return; }
+  if(pwd.length<8){ showToast('Mật khẩu quá ngắn','Cần tối thiểu 8 ký tự'); return; }
+  currentUser = { name: ln+' '+fn, email: email };
+  closeAuth();
+  updateUserNav();
+  showToast('Đăng ký thành công!','Chào mừng bạn đến với Beats, '+(fn||'bạn'));
+}
+function doLogout(){
+  currentUser=null;
+  orderHistory=[];
+  updateUserNav();
+  closeUserPanel();
+  showToast('Đã đăng xuất','Hẹn gặp lại!');
+}
+function updateUserNav(){
+  const btn=document.getElementById('userNavBtn');
+  if(currentUser){
+    btn.style.color='var(--red)';
+  } else {
+    btn.style.color='';
+  }
+}
+function saveProfile(){
+  if(currentUser){
+    const name=document.getElementById('profName').value.trim();
+    if(name){ currentUser.name=name; document.getElementById('accName').textContent=name; document.getElementById('accAvatar').textContent=name.charAt(0).toUpperCase(); }
+    showToast('Thông tin đã được lưu','Cập nhật thành công');
+  }
+}
+function changePassword(){
+  const c=document.getElementById('pwdCurrent').value, n=document.getElementById('pwdNew').value, cf=document.getElementById('pwdConfirm').value;
+  if(!c||!n||!cf){ showToast('Vui lòng điền đầy đủ','Tất cả ô mật khẩu là bắt buộc'); return; }
+  if(n!==cf){ showToast('Mật khẩu không khớp','Xác nhận mật khẩu chưa đúng'); return; }
+  if(n.length<8){ showToast('Mật khẩu quá ngắn','Cần tối thiểu 8 ký tự'); return; }
+  document.getElementById('pwdCurrent').value=''; document.getElementById('pwdNew').value=''; document.getElementById('pwdConfirm').value='';
+  showToast('Mật khẩu đã được đổi','Đăng nhập lần sau với mật khẩu mới');
+}
+
+/* USER PANEL*/
+function openUserPanel(){
+  if(!currentUser){ openAuth(); return; }
+  SFX.panelOpen();
+  const acc=document.getElementById('accountOverlay');
+  acc.classList.add('open');
+  document.body.style.overflow='hidden';
+  renderAccountPanel();
+}
+function closeUserPanel(){
+  document.getElementById('accountOverlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+function renderAccountPanel(){
+  const guest=document.getElementById('accountGuest');
+  const loggedIn=document.getElementById('accountLoggedIn');
+  if(!currentUser){ guest.style.display='block'; loggedIn.style.display='none'; return; }
+  guest.style.display='none'; loggedIn.style.display='block';
+  document.getElementById('accName').textContent=currentUser.name;
+  document.getElementById('accEmail').textContent=currentUser.email;
+  document.getElementById('accAvatar').textContent=currentUser.name.charAt(0).toUpperCase();
+  document.getElementById('profName').value=currentUser.name;
+  document.getElementById('profEmail').value=currentUser.email;
+  renderOrderHistory();
+}
+function switchAccTab(tab){
+  ['orders','profile','security'].forEach(t=>{
+    document.getElementById('acctab-'+t).classList.toggle('active',t===tab);
+    document.getElementById('accpage-'+t).style.display=t===tab?'block':'none';
+  });
+  SFX.click();
+}
+function renderOrderHistory(){
+  const list=document.getElementById('accOrderList');
+  if(!orderHistory.length){
+    list.innerHTML=`<div class="acc-empty-orders"><div style="font-size:2rem;margin-bottom:10px">📦</div><p style="font-weight:600;color:var(--white);margin-bottom:6px">Chưa có đơn hàng</p><p>Các đơn hàng của bạn sẽ xuất hiện tại đây.</p></div>`;
+    return;
+  }
+  list.innerHTML=orderHistory.map(o=>`
+    <div class="acc-order-item">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <span class="acc-order-id">${o.id}</span>
+        <span class="acc-order-status status-${o.status==='Đã giao'?'delivered':'processing'}">${o.status}</span>
+      </div>
+      <div class="acc-order-products">${o.products}</div>
+      <div class="acc-order-meta"><span>${o.date}</span><span style="font-weight:700;color:var(--white)">${o.total}</span></div>
+    </div>`).join('');
+}
+
+/*CHECKOUT */
+let checkoutStep=1, shippingCost=0, activePayMethod='card';
+
+function openCheckout(){
+  if(!cartItems.length){ showToast('Giỏ hàng trống','Thêm sản phẩm trước khi thanh toán'); return; }
+  checkoutStep=1;
+  document.getElementById('checkoutOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+  renderCheckoutStep(1);
+}
+function closeCheckout(){
+  document.getElementById('checkoutOverlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+function goCheckoutStep(step){
+  if(step===3 && !validateShipping()) return;
+  SFX.click();
+  checkoutStep=step;
+  renderCheckoutStep(step);
+}
+function renderCheckoutStep(step){
+  [1,2,3,4].forEach(s=>{
+    document.getElementById('co-page-'+s).style.display=s===step?'block':'none';
+    const el=document.querySelector(`.co-step[data-step="${s}"]`);
+    if(el){ el.classList.toggle('active',s===step); el.classList.toggle('done',s<step); }
+  });
+  if(step===1) renderCoCart();
+  if(step===3) renderFinalSummary();
+  if(step===4) renderConfirmation();
+  window.scrollTo({top:0});
+}
+function renderCoCart(){
+  const list=document.getElementById('coCartList');
+  const sub=cartItems.reduce((s,i)=>s+i.price*i.qty,0);
+  document.getElementById('coSubtotal').textContent='$'+sub;
+  document.getElementById('coTotal').textContent='$'+sub;
+  list.innerHTML=cartItems.map(item=>`
+    <div class="co-cart-item">
+      <div class="co-item-img"><img src="${item.img}" alt="${item.name}"></div>
+      <div class="co-item-info">
+        <p class="co-item-type">${item.type}</p>
+        <p class="co-item-name">${item.name}</p>
+        <p class="co-item-qty">Số lượng: ${item.qty}</p>
+      </div>
+      <span class="co-item-price">$${item.price*item.qty}</span>
+    </div>`).join('');
+}
+function validateShipping(){
+  const name=document.getElementById('shipName').value.trim();
+  const phone=document.getElementById('shipPhone').value.trim();
+  const email=document.getElementById('shipEmail').value.trim();
+  const addr=document.getElementById('shipAddr').value.trim();
+  if(!name||!phone||!email||!addr){ showToast('Vui lòng điền đầy đủ','Thông tin giao hàng còn thiếu'); return false; }
+  return true;
+}
+function selectShipping(input){
+  shippingCost = input.value==='express' ? 9.99 : 0;
+  document.querySelectorAll('.co-ship-opt').forEach(el=>el.classList.remove('selected'));
+  input.closest('.co-ship-opt').classList.add('selected');
+  SFX.click();
+}
+function renderFinalSummary(){
+  const sub=cartItems.reduce((s,i)=>s+i.price*i.qty,0);
+  document.getElementById('finalSubtotal').textContent='$'+sub;
+  document.getElementById('finalShip').textContent=shippingCost?'$'+shippingCost:'Miễn phí';
+  document.getElementById('finalTotal').textContent='$'+(sub+shippingCost);
+  document.getElementById('codAmount').textContent='$'+(sub+shippingCost);
+}
+function selectPayMethod(method){
+  activePayMethod=method;
+  ['card','cod','momo'].forEach(m=>{
+    document.getElementById('pay-tab-'+m).classList.toggle('active',m===method);
+    document.getElementById('pay-form-'+m).style.display=m===method?'block':'none';
+  });
+  SFX.click();
+}
+function formatCard(input){
+  let v=input.value.replace(/\D/g,'').slice(0,16);
+  input.value=v.replace(/(.{4})/g,'$1 ').trim();
+  const disp = v ? v.replace(/(.{4})/g,'$1 ').trim().padEnd(19,'•').replace(/[0-9]/g,(d,i)=>i<v.length?d:'•') : '•••• •••• •••• ••••';
+  document.getElementById('cpNumber').textContent=disp;
+}
+function formatExp(input){
+  let v=input.value.replace(/\D/g,'').slice(0,4);
+  if(v.length>2) v=v.slice(0,2)+'/'+v.slice(2);
+  input.value=v;
+  document.getElementById('cpExp').textContent=v||'MM/YY';
+}
+function doPlaceOrder(){
+  SFX.spotlight();
+  const sub=cartItems.reduce((s,i)=>s+i.price*i.qty,0);
+  const total=sub+shippingCost;
+  const orderId='#BT-'+Math.floor(100000+Math.random()*900000);
+  document.getElementById('orderCode').textContent=orderId;
+  const order = {
+    id:orderId,
+    products:cartItems.map(i=>`${i.name} x${i.qty}`).join(', '),
+    date:new Date().toLocaleDateString('vi-VN'),
+    total:'$'+total,
+    status:'Đang xử lý'
+  };
+  orderHistory.unshift(order);
+  goCheckoutStep(4);
+}
+function renderConfirmation(){
+  const items=document.getElementById('confirmItems');
+  items.innerHTML=cartItems.map(i=>`<div class="co-confirm-item">${i.name} x${i.qty}</div>`).join('');
+}
+function clearCart(){
+  cartItems=[];
+  renderCart();
+}
+
+
+/* WISHLIST STATE*/
+function renderWish(){
+  const body=document.getElementById('wishBody');
+  const footer=document.getElementById('wishFooter');
+  const countEl=document.getElementById('wishCount');
+  const badge=document.getElementById('wishBadge');
+  countEl.textContent=wishItems.length;
+  badge.textContent=wishItems.length;
+  badge.classList.toggle('show',wishItems.length>0);
+
+  if(!wishItems.length){
+    body.innerHTML=`<div class="panel-empty"><div class="panel-empty-icon">🤍</div><p class="panel-empty-title">Danh sách trống</p><p class="panel-empty-sub">Nhấn ♡ trên sản phẩm<br>để lưu vào danh sách yêu thích.</p></div>`;
+    footer.style.display='none'; return;
+  }
+  footer.style.display='block';
+  body.innerHTML=wishItems.map((item,idx)=>`
+    <div class="panel-item">
+      <div class="panel-item-img"><img src="${item.img}" alt="${item.name}"></div>
+      <div class="panel-item-info">
+        <p class="panel-item-type">${item.type}</p>
+        <p class="panel-item-name">${item.name}</p>
+        <p class="panel-item-price">$${item.price}</p>
+        <button class="qty-btn" style="width:auto;padding:0 12px;font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;" onclick="addToCartFromWish(${idx})">Thêm vào giỏ →</button>
+      </div>
+      <button class="panel-item-remove" onclick="removeWish(${idx})">&#x2715;</button>
+    </div>`).join('');
+}
+
+function addToWishlist(name,type,img,price){
+  if(wishItems.find(i=>i.name===name)) return false;
+  SFX.wishOn();
+  wishItems.push({name,type,img,price});
+  renderWish();
+  showToast('Đã thêm vào yêu thích',name,'♥');
+  return true;
+}
+
+function removeFromWishlist(name){
+  SFX.wishOff();
+  const idx=wishItems.findIndex(i=>i.name===name);
+  if(idx>-1) wishItems.splice(idx,1);
+  renderWish();
+}
+
+function removeWish(idx){
+  SFX.wishOff();
+  wishItems.splice(idx,1);
+  renderWish();
+}
+
+function addToCartFromWish(idx){
+  const item=wishItems[idx];
+  addToCart(item.name,item.type,item.img,item.price);
+}
+
+function addAllWishToCart(){
+  wishItems.forEach(item=>addToCart(item.name,item.type,item.img,item.price));
+  SFX.spotlight();
+  showToast('Đã thêm tất cả vào giỏ hàng',`${wishItems.length} sản phẩm`);
+}
+
+/* ─── QUICK ACTIONS from product cards ─── */
+function quickCart(name,type,img,price){
+  addToCart(name,type,img,price);
+}
+
+function quickWish(id,name,type,img,price,btn){
+  const wished=btn.textContent.trim()==='♡';
+  if(wished){
+    const added=addToWishlist(name,type,img,price);
+    if(added){ btn.innerHTML='&#9829;'; btn.style.color='var(--red)'; btn.style.borderColor='var(--red)'; }
+  } else {
+    removeFromWishlist(name);
+    btn.innerHTML='&#9825;'; btn.style.color=''; btn.style.borderColor='';
+  }
+}
+
+/* ─── PANELS ─── */
+function openCart(){
+  SFX.panelOpen();
+  document.getElementById('cartPanel').classList.add('open');
+  document.getElementById('panelBackdrop').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function openWish(){
+  SFX.panelOpen();
+  document.getElementById('wishPanel').classList.add('open');
+  document.getElementById('panelBackdrop').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closePanels(){
+  SFX.searchClose();
+  document.getElementById('cartPanel').classList.remove('open');
+  document.getElementById('wishPanel').classList.remove('open');
+  document.getElementById('panelBackdrop').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+/* ─── PRODUCT MODALS ─── */
+const modalQtys={};
+function openModal(id){
+  SFX.panelOpen();
+  if(!modalQtys[id]) modalQtys[id]=1;
+  document.getElementById(id).classList.add('open');
+  document.body.style.overflow='hidden';
+  document.getElementById('qty-'+id).textContent=modalQtys[id];
+}
+function closeModal(){
+  SFX.searchClose();
+  document.querySelectorAll('.product-modal.open').forEach(m=>m.classList.remove('open'));
+  document.body.style.overflow='';
+}
+function changeModalQty(delta,modalId){
+  if(!modalQtys[modalId]) modalQtys[modalId]=1;
+  modalQtys[modalId]=Math.max(1,modalQtys[modalId]+delta);
+  document.getElementById('qty-'+modalId).textContent=modalQtys[modalId];
+  SFX.click();
+}
+function addFromModal(modalId,name,type,img,price){
+  const qty=modalQtys[modalId]||1;
+  addToCart(name,type,img,price,qty);
+  closeModal();
+}
+function toggleWishFromModal(modalId,name,type,img,price){
+  const btn=document.getElementById('wish-'+modalId);
+  if(btn.classList.contains('wished')){
+    removeFromWishlist(name);
+    btn.classList.remove('wished');
+    btn.innerHTML='&#9825; Thêm Vào Yêu Thích';
+  } else {
+    const added=addToWishlist(name,type,img,price);
+    if(added){ btn.classList.add('wished'); btn.innerHTML='&#9829; Đã Yêu Thích'; }
+  }
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){ closeModal(); closePanels(); closeSearch(); }
+});
+
+/* ─── TOAST ─── */
+let _toastT=null;
+function showToast(title,sub=''){
+  clearTimeout(_toastT);
+  document.getElementById('toastTitle').textContent=title;
+  document.getElementById('toastSub').textContent=sub;
+  const t=document.getElementById('toast');
+  t.classList.add('show');
+  _toastT=setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+/*  SEARCH  */
+function buildIndex(){
+  return Array.from(document.querySelectorAll('.product-card[data-name]')).map(card=>({
+    el:card, name:card.dataset.name||'', type:card.dataset.type||'', tags:card.dataset.tags||'',
+    label:card.querySelector('.product-name')?.textContent||'',
+    priceLabel:card.querySelector('.product-price strong')?.textContent||'',
+    img:card.querySelector('.product-img-wrap img')?.src||'',
+  }));
+}
+let INDEX=[];
+window.addEventListener('load',()=>{ INDEX=buildIndex(); renderCart(); renderWish(); });
+function openSearch(){ SFX.searchOpen(); document.getElementById('searchOverlay').classList.add('active'); document.body.style.overflow='hidden'; setTimeout(()=>document.getElementById('searchInput').focus(),320); }
+function closeSearch(){ SFX.searchClose(); document.getElementById('searchOverlay').classList.remove('active'); document.body.style.overflow=''; clearHighlights(); }
+function clearSearch(){ document.getElementById('searchInput').value=''; document.getElementById('searchClear').style.opacity='0'; document.getElementById('searchTags').style.display='flex'; document.getElementById('searchResults').innerHTML=''; document.getElementById('searchEmpty').style.display='none'; clearHighlights(); }
+function chipSearch(q){ document.getElementById('searchInput').value=q; handleSearch(q); }
+let _typeT=null;
+function handleSearch(raw){ const q=raw.trim().toLowerCase(); document.getElementById('searchClear').style.opacity=raw?'1':'0'; document.getElementById('searchTags').style.display=raw?'none':'flex'; if(raw){ clearTimeout(_typeT); _typeT=setTimeout(()=>SFX.type(),60); } if(!q){ clearSearch(); return; } renderResults(q); }
+function match(p,q){ return p.name.toLowerCase().includes(q)||p.type.toLowerCase().includes(q)||p.tags.toLowerCase().includes(q)||p.label.toLowerCase().includes(q); }
+let _hl=[];
+function clearHighlights(){ _hl.forEach(el=>el.classList.remove('search-match','search-pulse')); _hl=[]; }
+function renderResults(q){
+  if(!INDEX.length) INDEX=buildIndex();
+  const matched=INDEX.filter(p=>match(p,q));
+  const container=document.getElementById('searchResults');
+  const empty=document.getElementById('searchEmpty');
+  clearHighlights(); _hl=matched.map(p=>p.el); _hl.forEach(el=>el.classList.add('search-match'));
+  if(!matched.length){ container.innerHTML=''; empty.style.display='flex'; SFX.noResult(); return; }
+  empty.style.display='none'; SFX.found(matched.length);
+  container.innerHTML=`<p class="rc-count">${matched.length} kết quả cho <strong>"${esc(q)}"</strong></p>
+    <div class="rc-grid">${matched.map((p,i)=>`
+      <button class="rc-card" onclick="goToProduct(${i},'${escAttr(q)}')" tabindex="0">
+        <div class="rc-swatch"><img src="${esc(p.img)}" alt="${esc(p.label)}"></div>
+        <div class="rc-info"><span class="rc-type">${esc(p.type)}</span><p class="rc-name">${hl(p.label||p.name,q)}</p><p class="rc-price">${esc(p.priceLabel)}</p></div>
+        <span class="rc-arrow">→</span>
+      </button>`).join('')}</div>`;
+}
+function goToProduct(idx,q){ if(!INDEX.length) INDEX=buildIndex(); const matched=INDEX.filter(p=>match(p,q.toLowerCase())); const target=matched[idx]; if(!target) return; SFX.spotlight(); closeSearch(); setTimeout(()=>{ target.el.scrollIntoView({behavior:'smooth',block:'center'}); target.el.classList.add('search-pulse'); setTimeout(()=>target.el.classList.remove('search-pulse'),2400); },460); }
+function hl(text,q){ const re=new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})`,'gi'); return esc(text).replace(re,'<mark>$1</mark>'); }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function escAttr(s){ return String(s).replace(/'/g,"\\'"); }
+document.addEventListener('keydown',e=>{ if((e.ctrlKey||e.metaKey)&&e.key==='k'){ e.preventDefault(); openSearch(); } });
+
+/* NAV FILTER */
+function navTo(id){
+  const el=document.getElementById(id);
+  if(el){ setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),10); }
+}
+function filterCat(cat,btn){
+  if(btn){ document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); }
+  else { document.querySelectorAll('.cat-btn').forEach(b=>{ b.classList.toggle('active', b.dataset.cat===cat||(cat==='all'&&b.dataset.cat==='all')); }); }
+  const cards=document.querySelectorAll('.product-card');
+  let visible=0;
+  cards.forEach(card=>{ const show=cat==='all'||card.dataset.type===cat; card.style.display=show?'':'none'; if(show) visible++; });
+  const ce=document.getElementById('catCount'); if(ce) ce.textContent=visible+' sản phẩm';
+  SFX.click();
+}
+
+/* CONTACT*/
+function openContact(){
+  SFX.panelOpen();
+  document.getElementById('contactOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeContact(){
+  SFX.searchClose();
+  document.getElementById('contactOverlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+function sendContactForm(){
+  const name=document.getElementById('cfName').value.trim();
+  const email=document.getElementById('cfEmail').value.trim();
+  const msg=document.getElementById('cfMessage').value.trim();
+  if(!name||!email||!msg){ showToast('Vui lòng điền đầy đủ','Họ tên, email và nội dung là bắt buộc'); return; }
+  SFX.spotlight();
+  ['cfName','cfPhone','cfEmail','cfSubject','cfMessage'].forEach(id=>{ const el=document.getElementById(id); if(el) el.value=''; });
+  closeContact();
+  showToast('Tin nhắn đã được gửi!','Chúng tôi sẽ phản hồi trong vòng 2 giờ');
+}
+
+/* SCROLL PROGRESS BAR*/
+window.addEventListener('scroll',()=>{
+  const scrollTop=window.scrollY;
+  const docHeight=document.documentElement.scrollHeight - window.innerHeight;
+  const pct = docHeight > 0 ? (scrollTop/docHeight)*100 : 0;
+  const bar = document.getElementById('scrollProgress');
+  if(bar) bar.style.width = pct + '%';
+},{passive:true});
+
+/* HERO PARTICLES */
+(function initParticles(){
+  const canvas=document.getElementById('heroParticles');
+  if(!canvas) return;
+  const ctx=canvas.getContext('2d');
+  let W,H;
+  const particles=[];
+  function resize(){ W=canvas.width=canvas.offsetWidth; H=canvas.height=canvas.offsetHeight; }
+  resize();
+  window.addEventListener('resize',resize,{passive:true});
+  for(let i=0;i<55;i++){
+    particles.push({ x:Math.random()*1400, y:Math.random()*800, vx:(Math.random()-.5)*.3, vy:(Math.random()-.5)*.3, r:Math.random()*1.5+0.4, alpha:Math.random()*0.5+0.1, pulse:Math.random()*Math.PI*2 });
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    particles.forEach(p=>{
+      p.x+=p.vx; p.y+=p.vy; p.pulse+=0.02;
+      if(p.x<0||p.x>W) p.vx*=-1;
+      if(p.y<0||p.y>H) p.vy*=-1;
+      const a=p.alpha*(0.7+0.3*Math.sin(p.pulse));
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(232,25,44,${a})`; ctx.fill();
+    });
+    for(let i=0;i<particles.length;i++){
+      for(let j=i+1;j<particles.length;j++){
+        const dx=particles[i].x-particles[j].x, dy=particles[i].y-particles[j].y;
+        const dist=Math.sqrt(dx*dx+dy*dy);
+        if(dist<120){ ctx.beginPath(); ctx.moveTo(particles[i].x,particles[i].y); ctx.lineTo(particles[j].x,particles[j].y); ctx.strokeStyle=`rgba(232,25,44,${0.06*(1-dist/120)})`; ctx.lineWidth=0.5; ctx.stroke(); }
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/*COUNTER ANIMATION*/
+(function initCounters(){
+  const targets=[{id:'stat1',end:50},{id:'stat2',end:200},{id:'stat3',end:15},{id:'stat4',end:3}];
+  const statsObs=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(!entry.isIntersecting) return;
+      statsObs.unobserve(entry.target);
+      targets.forEach(t=>{
+        const el=entry.target.querySelector('#'+t.id);
+        if(!el) return;
+        let start=0;
+        const step=timestamp=>{
+          if(!start) start=timestamp;
+          const prog=Math.min((timestamp-start)/1400,1);
+          const ease=1-Math.pow(1-prog,3);
+          el.textContent=Math.floor(ease*t.end);
+          if(prog<1) requestAnimationFrame(step); else el.textContent=t.end;
+        };
+        requestAnimationFrame(step);
+      });
+    });
+  },{threshold:0.5});
+  document.querySelectorAll('.stat-item').forEach(el=>statsObs.observe(el));
+})();
+
+/*3D CARD TILT*/
+document.querySelectorAll('.product-card').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const rect=card.getBoundingClientRect();
+    const x=e.clientX-rect.left, y=e.clientY-rect.top;
+    const cx=rect.width/2, cy=rect.height/2;
+    const rotX=(y-cy)/cy*6, rotY=(cx-x)/cx*6;
+    card.style.transform=`translateY(-6px) perspective(600px) rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+    card.style.transition='transform .05s';
+  });
+  card.addEventListener('mouseleave',()=>{
+    card.style.transform='';
+    card.style.transition='transform .5s cubic-bezier(.4,0,.2,1)';
+  });
+});
+
+/*BLOG FILTER  OVERLAY*/
+const BLOG_POSTS=[
+  {cat:'Review',title:'Studio Pro Deep Dive',date:'March 04, 2026',rt:'8 min read',bg:'bi-1',
+   content:`<p>Sau 6 tuần sử dụng hàng ngày, Beats Studio Pro thực sự là headphone over-ear đáng mua nhất phân khúc $300–$400.</p><h3>Thiết kế & Comfort</h3><p>Chất liệu matte sang trọng, vành tai mềm mại, đeo 4–5 giờ không mỏi. Trọng lượng 260g nhưng cảm giác nhẹ hơn con số đó.</p><blockquote>"Đây là tai nghe over-ear tốt nhất tôi từng đeo." — Reviewer</blockquote><h3>Âm thanh & ANC</h3><p>Bass sâu có kiểm soát, midrange rõ, treble sáng không chói. ANC thuộc top tier — lọc hoàn toàn tiếng máy bay và giao thông.</p><p><span class="tag-inline">ANC</span> <span class="tag-inline">Spatial Audio</span> <span class="tag-inline">40H Battery</span></p>`},
+  {cat:'Tech',title:'How ANC Actually Works',date:'March 06, 2026',rt:'6 min read',bg:'bi-2',
+   content:`<p>ANC hoạt động trên nguyên lý triệt tiêu âm thanh (destructive interference). Microphone thu tiếng ồn, chip tạo sóng đối nghịch — hai sóng gặp nhau và triệt tiêu nhau.</p><h3>Hybrid ANC</h3><p>Beats Studio Pro dùng feed-forward (mic ngoài) và feed-back (mic trong) cùng lúc, đạt hiệu quả lọc ồn tốt nhất.</p><blockquote>"Không phải chặn tiếng ồn — mà tạo âm thanh để xoá tiếng ồn."</blockquote><p><span class="tag-inline">Pure ANC</span> <span class="tag-inline">Hybrid ANC</span> <span class="tag-inline">DSP</span></p>`},
+  {cat:'Design',title:'Color as Identity',date:'March 06, 2026',rt:'5 min read',bg:'bi-3',
+   content:`<p>Beats coi màu sắc là tuyên ngôn bản thân. Beats Red không phải ngẫu nhiên — đó là một quyết định thương hiệu táo bạo đi ngược xu hướng đen-bạc của ngành.</p><blockquote>"Màu đỏ là âm nhạc — năng động, táo bạo và không xin lỗi ai." — Jimmy Iovine</blockquote><p><span class="tag-inline">Beats Red</span> <span class="tag-inline">Brand Identity</span></p>`},
+  {cat:'Culture',title:'Athletes & Sound',date:'March 07, 2026',rt:'7 min read',bg:'bi-4',
+   content:`<p>Nhạc với BPM 120–140 trước luyện tập giúp tăng endurance 15% và giảm cảm giác mệt mỏi. Đây không phải huyền thoại — đây là khoa học.</p><blockquote>"Beats là vũ khí tâm lý của tôi trước mỗi trận đấu." — LeBron James</blockquote><p><span class="tag-inline">Sports Science</span> <span class="tag-inline">Mental Performance</span></p>`},
+  {cat:'Guide',title:'Choosing Your Fit',date:'March 07, 2026',rt:'10 min read',bg:'bi-5',
+   content:`<p>Hướng dẫn chọn Beats phù hợp theo nhu cầu của bạn.</p><h3>Over-Ear — Studio Pro $349</h3><p>Tốt nhất cho văn phòng và studio. Không phù hợp tập thể thao.</p><h3>True Wireless — Fit Pro & Studio Buds+</h3><p>Fit Pro cho sport. Studio Buds+ ANC mạnh hơn cho daily use.</p><h3>Sport — Powerbeats Pro $249</h3><p>Móc tai bám chắc, pin 9h — marathon runners đây là dòng duy nhất.</p><p><span class="tag-inline">Over-Ear</span> <span class="tag-inline">True Wireless</span> <span class="tag-inline">Sport</span></p>`},
+  {cat:'Tech',title:'The W1 Chip Story',date:'March 08, 2026',rt:'6 min read',bg:'bi-6',
+   content:`<p>Chip W1 năm 2016 biến Bluetooth từ "cần chịu đựng" thành "bật là xong". iCloud sync đồng bộ tự động trên mọi thiết bị Apple.</p><blockquote>"W1 là bước nhảy vọt lớn nhất trong wireless audio kể từ Bluetooth 2.0."</blockquote><p><span class="tag-inline">Apple W1</span> <span class="tag-inline">H1 Chip</span> <span class="tag-inline">iCloud Sync</span></p>`},
+  {cat:'Review',title:'Powerbeats Pro vs Fit Pro',date:'March 09, 2026',rt:'9 min read',bg:'bi-7',
+   content:`<p>Cuộc đối đầu sport đỉnh cao: móc tai Powerbeats Pro vs wingtip Fit Pro.</p><h3>Powerbeats Pro</h3><p>Móc tai điều chỉnh được, pin 9h, không có ANC. Tốt cho marathon runners.</p><h3>Fit Pro</h3><p>Wingtip mềm, có ANC, Spatial Audio, pin 6h. Tốt cho daily use + sport nhẹ.</p><blockquote>"Nếu chỉ chọn một — Fit Pro. Nếu chạy marathon — Powerbeats Pro."</blockquote>`},
+  {cat:'Culture',title:'Sound & the City',date:'March 10, 2026',rt:'5 min read',bg:'bi-8',
+   content:`<p>73% người dùng tai nghe đô thị dùng chúng để tạo khoảng cách tâm lý với môi trường xung quanh — không chỉ để nghe nhạc.</p><blockquote>"Transparency Mode thay đổi cách tôi đi ngoài đường — vừa nghe nhạc vừa an toàn."</blockquote><p><span class="tag-inline">Urban Life</span> <span class="tag-inline">Transparency Mode</span></p>`},
+  {cat:'Guide',title:'How to Care for Your Beats',date:'March 11, 2026',rt:'4 min read',bg:'bi-9',
+   content:`<p>Tai nghe Beats bền hàng năm nếu chăm sóc đúng. Lau bằng khăn microfiber ẩm, tránh cồn và nước trực tiếp. Cất trong hộp đi kèm, tránh va đập.</p><blockquote>"80% lỗi tai nghe đến từ va đập và ẩm ướt — hoàn toàn có thể phòng tránh."</blockquote><p><span class="tag-inline">Maintenance</span> <span class="tag-inline">Care Guide</span></p>`}
+];
+
+function filterBlog(cat,btn){
+  document.querySelectorAll('.blog-ftab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#blogGrid .blog-card').forEach(card=>{
+    const show=cat==='all'||card.dataset.bcat===cat;
+    card.style.display=show?'':'none';
+  });
+  SFX.click();
+}
+
+function openBlogPost(idx){
+  const post=BLOG_POSTS[idx]; if(!post) return;
+  SFX.panelOpen();
+  document.getElementById('blogOvHero').innerHTML=`<div class="blog-img ${post.bg}" style="height:260px;width:100%;"></div>`;
+  document.getElementById('blogOvMeta').innerHTML=`<span class="blog-ov-cat">${post.cat}</span><span class="blog-ov-date">${post.date}</span><span class="blog-ov-rt">⏱ ${post.rt}</span>`;
+  document.getElementById('blogOvTitle').textContent=post.title;
+  document.getElementById('blogOvContent').innerHTML=post.content;
+  const related=BLOG_POSTS.filter((_,i)=>i!==idx).slice(0,3);
+  document.getElementById('blogOvRelated').innerHTML=related.map(r=>`<div class="blog-ov-related-card" onclick="openBlogPost(${BLOG_POSTS.indexOf(r)})"><p class="blog-ov-rc-cat">${r.cat}</p><p class="blog-ov-rc-title">${r.title}</p></div>`).join('');
+  document.getElementById('blogOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeBlogPost(){
+  SFX.searchClose();
+  document.getElementById('blogOverlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeModal(); closePanels(); closeSearch(); closeBlogPost(); closeContact(); } });
+</script>
+</body>
+</html>
